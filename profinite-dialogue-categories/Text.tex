@@ -1439,10 +1439,56 @@ Let $H$ be a Hopf algebra over $k[[h]]$. For each $n \in \mathbb{N}$, define $\D
 \end{prop}
 
 \begin{proof}
-  TODO...
+  Let $K_i := H^*_i \in \mathcal{QFSHA}$ for $i = 1, 2$, and therefore
+  \[
+  K_1 \tildetimes K_2 = H^*_1 \tildetimes H^*_2 = (H_1 \widehat{\otimes} H_2)^*
+  \]
+  and $H^{'}_i = (K^{\vee}_i)^{*}$ for $i = 1,2$ and we got
+  \[
+  (H_1 \widehat{\otimes} H_2)^{'} = ((K_1 \tildetimes K_2)^{\vee})^*
+  \]
+  and therefore
+  \[
+  (H_1 \widehat{\otimes} H_2)^{'} = ((K_1 \tildetimes K_2)^{\vee})^* = ((K_1)^{\vee})^* \tildetimes ((K_2)^{\vee})^* = H^{'}_1 \tildetimes H^{'}_2.
+  \]
+\end{proof}
+
+\begin{lemma}
+  The assignments $H \mapsto H^{\vee}$ and $H \mapsto H^{'}$ lifts to well-defined functors
+  $\mathcal{HA}^{\omega - I}_{\tildetimes} \to \mathcal{HA}_{\widehat{\otimes}}$ and 
+  $\mathcal{HA}_{\widehat{\otimes}} \to \mathcal{HA}_{\tildetimes}$ respectively.
+\end{lemma}
+
+\begin{proof}
+  Let us define those functors on morphisms. 
+  Take $f \in \mathcal{HA}^{\omega - I}_{\tildetimes}(H, K)$, then, by scalar extension,
+  it gives rise to a morphism ${}^{F} H \to {}^F K$ of $k((h))$-Hopf algebras such that
+  $h^{-1} I_H \mapsto h^{-1} I_K$ and $K^{\times}$ is the image of $H^{\times}$,
+  and thefefore, by continuity, we have $f^{\vee} \in \mathcal{HA}_{\tildetimes}(H^{\vee}, K^{\vee})$.
+  Conversely, take $f \in \mathcal{HA}_{\tildetimes}(H, K)$, then we have for all $n \in \mathbb{N}$:
+  \[
+  \begin{tikzcd}
+    H \ar[r, "f"] \ar[d, "\delta_n"'] & K \ar[d, "\delta_n"] \\
+    H^{\otimes n} \ar[r, "f^{\otimes n}"'] & K^{\otimes n}
+  \end{tikzcd}
+  \]
+  and thus $f(H^{'}) \subseteq K^{'}$, and therefore 
+  we can take $f|_{H^{'}}$ as $f^{'} \in \mathcal{HA}^{\omega - I}_{\tildetimes}(H^{'}, K^{'})$.
 \end{proof}
 
 \subsection{Drinfield functors on quantum groups}
+
+In this subsection we describe explicitly the construction of 
+$F_h[[\mathfrak{g}]]^{\vee}$ where $F_h[[\mathfrak{g}]] \in \mathcal{QFSHA}$.
+Let us set:
+\begin{itemize}
+  \item $F_h := F_h[[\mathfrak{g}]]$,
+  \item $F_0 := F_h / h F_h = F[[\mathfrak{g}]]$,
+  \item $F^{\vee}_h := F_h[[\mathfrak{g}]]^{\vee}$,
+  \item $F^{\vee}_0 := F^{\vee}_h / h F_h^{\vee}$
+\end{itemize}
+Then $\exists n \in \mathbb{N} \:\: F_0 \cong F[[\mathfrak{g}]] = k[[\overline{x}_1, \ldots, \overline{x}_n]]$
+as topological $k$-algebras.
 
 \section{Sweedler Dual Construction and Its Generalisations}
 
@@ -1537,6 +1583,28 @@ As a corollary, we have:
     \item The left and right dual ring functors have left adjoints ${\bf Ring}_{R^{op}} \to {\bf Coring}_R^{op}$.
   \end{enumerate}
 \end{prop}
+
+Let $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a lax monoidal functor
+with a left adjoint $\mathsf{G} : \mathcal{D} \to \mathcal{C}$ (and thefefore $\mathsf{G}$ is oplax monoidal)
+with unit $\eta$ and counit $\varepsilon$. Its induced functor 
+$\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ has a left adjoint $\mathsf{F}'$:
+\[
+\begin{tikzcd}
+  {\bf Mon}\mathcal{C} \ar[dd, "|.|"'] \ar[rr, "\mathsf{F}"'] && {\bf Mon}\mathcal{D} \ar[dd, "|.|"] \ar[ll, bend right = 25, "\mathsf{G}"'] \\
+  \\
+  \mathcal{C} \ar[rr, "\mathsf{F}"'] && \mathcal{D} \ar[ll, bend right = 25, "\mathsf{F}'"']
+\end{tikzcd}
+\]
+
+If such a left adjoint exists, then there is a natural transformation for $M \in {\bf Mon}\mathcal{C}$
+$\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characteristic by the following commutative diagram:
+\[
+\begin{tikzcd}
+  \lvert M\rvert \ar[rr, "\eta_{\lvert M\rvert}"] \ar[drr, "\lvert\eta_{M}\rvert"']
+    && \mathsf{F}\mathsf{G}\lvert M\rvert \ar[d, "\mathsf{F}\kappa_M"] \\
+  && \lvert\mathsf{F}\mathsf{G} M\rvert = \mathsf{F}\lvert\mathsf{G} M\rvert
+\end{tikzcd}
+\]
 
 \subsection{Generalised Sweedler dual of a bialgebra}
 
