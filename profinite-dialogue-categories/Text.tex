@@ -1606,7 +1606,52 @@ $\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characteristic by the fol
 \end{tikzcd}
 \]
 
+If we take $\mathcal{C} := {\bf Mod}^{op}_R$ and $\mathcal{D} := {\bf Mod}_R$
+and $F : \mathcal{C} \to \mathcal{D}$ the dualisation functor (with $R = k$, a field).
+Let $(A, m, e)$ be any $k$-algebra. $\kappa_A$ is the embedding 
+of the underlying vector space of the finite dual $A^{\circ}$ into the linear dual $A^{*}$.
+Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
+
+\begin{definition}
+  Let $\mathsf{A} = (A, m, e)$ be a $\mathcal{D}$-monoid and let 
+  $\overline{\mathsf{A}} \otimes \overline{\mathsf{A}} \xrightarrow{\overline{m}} \overline{\mathsf{A}}$ and 
+  $\mathds{1} \xrightarrow{\overline{e}} \overline{\mathsf{A}}$ be $\mathcal{C}$-morphisms
+  such that the diagrams below commute for some $f : \mathsf{F}'A \to \overline{\mathsf{A}}$:
+  \[
+  \begin{tikzcd}
+    \mathsf{F}'(A \otimes A) \ar[rr, "\mathsf{m}_{A,A}"] \ar[d, "f \otimes f"'] && \mathsf{F}'A \ar[d, "f"]                                                         & \mathsf{F}' \mathds{1} \ar[r, "\mathsf{F}'e"] \ar[d, "\mathsf{n}_{\mathds{1}}"'] & \mathsf{F}' A \ar[d, "f"]\\
+    \mathsf{F}' A \otimes \mathsf{F}' A \ar[r, "f \otimes f"'] & \overline{\mathsf{A}} \otimes \overline{\mathsf{A}} \ar[r, "\overline{m}"']& \overline{\mathsf{A}} & \mathds{1} \ar[r, "e"'] & \overline{\mathsf{A}}
+  \end{tikzcd}
+  \]
+  Then a triple $(\overline{\mathsf{A}}, \overline{m}, \overline{e})$ is \emph{induced} from $\mathsf{A} = (A, m, e)$ by $f$.
+  If $(\overline{\mathsf{A}}, \overline{m}, \overline{e})$ is a monoid, then it is an induced quotient of $\mathsf{A}$ by $f$.
+\end{definition}
+
+\begin{lemma}
+  If a left adjoint $\mathsf{G}$ of the induced functor $\mathsf{F}$, then
+  $\mathsf{F} \mathsf{A}$ is an induced quotient of $\mathsf{A}$ induced by $\kappa_{\mathsf{A}}$
+  for each $\mathcal{D}$-monoid $\mathsf{A} = (A, m, e)$.
+\end{lemma}
+
+\begin{proof}
+  The key observation is that the following diagram commutes:
+  \[
+  \begin{tikzcd}
+    A \ar[rrr, "\eta_A"] &&& \mathsf{F} \mathsf{F}' A \ar[rrr, "\mathsf{F}\kappa_{\mathsf{A}}"] &&& \mathsf{F} \mathsf{F}' \mathsf{A} \\
+    \\
+    A \otimes A \ar[uu, "m"] \ar[dd, "\eta_A \otimes \eta_A"'] \ar[rrr, "\eta_{A \otimes A}"] &&& \mathsf{F} \mathsf{F}' (A \otimes A) \ar[uu, "\mathsf{F} \mathsf{F}' m"] \ar[dd, "\mathsf{F}(\mathsf{n}_{A,A})"] \\
+    \\
+    \mathsf{F} \mathsf{F}' A \otimes \mathsf{F} \mathsf{F}' A \ar[ddrrrrrr, "\mathsf{F} \kappa_{\mathsf{A}} \otimes \mathsf{F} \kappa_{\mathsf{A}}"'] \ar[rrr, "\mathsf{m}_{\mathsf{F}' A , \mathsf{F}' A }"'] &&& \mathsf{F} (\mathsf{F}' A \otimes \mathsf{F}' A) \ar[rrr, "\mathsf{F}(\kappa_{\mathsf{A}} \otimes \kappa_{\mathsf{A}})"'] &&& \mathsf{F} (\mathsf{F}' \mathsf{A} \otimes \mathsf{F}' \mathsf{A}) \ar[uuuu, "\mathsf{F} m^{\bullet}"'] \\
+    \\
+    &&&&&& \mathsf{F} \mathsf{F}' \mathsf{A} \otimes \mathsf{F} \mathsf{F}' \mathsf{A} \ar[uuuuuu, bend right = 50, "\widetilde{m}"] \ar[uu, "\mathsf{m}_{\mathsf{F}' \mathsf{A},\mathsf{F}' \mathsf{A}}"]
+  \end{tikzcd}
+  \]
+  where $\widetilde{m}$ is multiplication in $\mathsf{F} \mathsf{F}' \mathsf{A}$.
+\end{proof}
+
 \subsection{Generalised Sweedler dual of a bialgebra}
+
+
 
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
@@ -1887,7 +1932,7 @@ Let $\mathcal{D}$ be a symmetric dialogue category with finite sums equipped wit
 $A \mapsto \dot{\neg} A$ over the negation functor $A \mapsto \neg A$. We construct a category $\mathcal{M}$
 whose objects are objects of $\mathcal{D}$ and
 \[
-\mathcal{M}(A, B) := \mathcal{D}(\dot{\neg} A, \neg A)
+\mathcal{M}(A, B) := \mathcal{D}(\dot{\neg} A, \neg B)
 \]
 coming equipped with a pair of functors $\operatorname{Lin} : \mathcal{M} \to \mathcal{D}$ and
 $\operatorname{Neg} : \mathcal{D}^{op} \to \mathcal{M}$ such that
