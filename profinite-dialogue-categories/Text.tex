@@ -1514,7 +1514,28 @@ and thus
 \[
 {}^F F_h \cong k[[x_1, \ldots, x_n]]((h)).
 \]
+and
+\[
+h^{- \ell} I^{\ell} = \{ f = \sum \limits_{{\bf d} \in \mathbb{N}^{n + 1}} P_n (\check{\underline{x}}) \cdot h^n \: | \: \forall n \in \mathbb{N} \:\: \forall P_n(\underline{X}) \in k[X_1, \ldots, X_n] (n - \partial_{{\bf X}}(P_n) \geq \ell) \}
+\]
+where $\check{x}_j := h{-1} x_j$ and $\partial_{\bf X}(f)$ is the degree of a polynomial or a series in ${\bf X}_j$
+$j \in [n]$, so we get:
+\[
+F^{\times}_h = \bigcup \limits_{\ell \in \mathbb{N}} h^{- \ell} I^{\ell} = \{ f = \sum \limits_{{\bf d} \in \mathbb{N}^{n + 1}} P_n(\check{x_1}, \ldots, \check{x_n})  \cdot h^n \: | \: \forall \ell \in \mathbb{N} \: \forall P_n(X_1, \ldots, X_n) \in k[X_1, \ldots, X_n] \: \exists \ell_f \in \mathbb{N} n - \partial_{\bf X}(P_n) \geq \ell_f \}.
+\]
+One can also see that $\cap_{\ell \in \mathbb{N}} h^{\ell} F_h^{\times} = \{ 0 \}$, so
+the natural completion map $F^{\times}_h \to F^{\vee}_h$ is an embedding.
+We get the following after applying the $h$-adic completion:
+\[
+F^{\vee}_h = \{ f = \sum \limits_{{\bf d} \in \mathbb{N}^{n + 1}} P_n(\check{x_1}, \ldots, \check{x_n})  \cdot h^n \: | \: \forall n \in \mathbb{N} P_n(X_1, \ldots, X_n) \in k[X_1, \ldots, X_n]\}
+\]
+so $F^{\vee}_h = k[\check{x_1}, \ldots, \check{x_n}][[h]]$ as a topological $k[[h]]$-modules.
 
+\begin{prop}
+  If $F_h[[\mathfrak{g}]] \in \mathcal{QFSHA}$, then $F^{\vee}_h[[\mathfrak{g}]] \in \mathcal{QUEA}$.
+  Namely we have $F^{\vee}_h[[\mathfrak{g}]] = U_h(\mathfrak{g}^*)$ 
+  (where $\mathfrak{g}^*$ is the Lie bialgebra dual to $\mathfrak{g}$) 
+\end{prop}
 
 \section{Sweedler Dual Construction and Its Generalisations}
 
@@ -1623,7 +1644,7 @@ $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ has a left adjoint 
 \]
 
 If such a left adjoint exists, then there is a natural transformation for $M \in {\bf Mon}\mathcal{C}$
-$\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characteristic by the following commutative diagram:
+$\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characterised by the following commutative diagram:
 \[
 \begin{tikzcd}
   \lvert M\rvert \ar[rr, "\eta_{\lvert M\rvert}"] \ar[drr, "\lvert\eta_{M}\rvert"']
@@ -1705,6 +1726,54 @@ iff the outer frame of the diagram below commutes:
 \end{tikzcd}
 \]
 
+It is convenient to think of $(.)^{\circ}$ as the composite functor
+\[
+{\bf Mon} \mathcal{D} \xrightarrow{F} {\bf Mon} \mathcal{C} \xrightarrow{|.|} \mathcal{C}
+\]
+
+\begin{definition}
+  We call the pair $((.)^{\circ}, \kappa)$ a \emph{basic situation} where 
+  $(.)^{\circ} : {\bf Mon}\mathcal{D} \to \mathcal{C}$ and $\kappa : \mathsf{F}' \circ |.| \Rightarrow (.)^{\circ}$
+  is an epimorphic natural transformation:
+  \[
+  \begin{tikzcd} 
+    & |[alias=D]| \mathcal{D} \ar[ddr, "{\mathsf{F}'}"] \\
+    \\
+    {\bf Mon} \mathcal{D} \ar[uur, "|.|"] \ar[rr, "(.)^{\circ}"', ""{name=circ}] && \mathcal{C} 
+    \arrow[Rightarrow, from=D, to=circ, shorten=2mm]
+  \end{tikzcd}
+  \]
+\end{definition}
+
+Any functor $\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ such that
+\[
+\begin{tikzcd}
+  {\bf Mon}\mathcal{D} \ar[ddr, "\mathsf{G}"'] \ar[rr, "(.)^{\circ}"] && \mathcal{C} \\
+  \\
+  & {\bf Mon}\mathcal{C} \ar[uur, "|.|"']
+\end{tikzcd}
+\]
+is called a lift of $((.)^{\circ}, \kappa)$ provided that $\mathsf{G} \mathsf{A}$ is an induced quotient of
+$\mathsf{A}$ by $\kappa_{\mathsf{A}}$ for each $\mathsf{A} \in{\bf Mon}\mathcal{D}$. In this case, 
+$((.)^{\circ}, \kappa)$ is liftable to $\mathsf{G}$.
+
+If $\mathsf{F}'$ is the left adjoint of the self-dualisation functor $D$ of a symmetric monoidal category
+$\mathcal{D}$, then $(.)^{\circ}$ is called a \emph{Sweedler functor}.
+
+As an example, consider $G : {\bf Mon} \to {\bf Set}$ be the forgetful functor, this is
+a symmetric monoidal functor with the free functor $F$ as left adjoint:
+\[
+\begin{tikzcd}
+  & {\bf Mon} \ar[ddl, "F"'] \ar[ddr, equal, ""{name=eq}] \ar[rr, "\mathcal{G}"] && \mathcal{D} \ar[ddl, "F", ""{name=F}] \\
+  \\
+{\bf Mon}_{comm} \ar[rr,"G"'] && {\bf Mon}
+\arrow[Rightarrow, from=F, to=eq, shorten=2mm]
+\end{tikzcd}
+\]
+
+If we take $(.)^{\circ} := id$ and $\kappa := \varepsilon$, the counit of the adjunction, one has a basic situation
+with $G : {\bf Mon}_{comm} \to {\bf Mon}$ that embeds the category of commutative monoids into the the whole category of monoids.
+By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure iff $\mathsf{M}$ is commutative as a monoid.
 
 \subsection{Generalised Sweedler dual of a bialgebra}
 
