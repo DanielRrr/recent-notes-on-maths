@@ -1773,9 +1773,94 @@ a symmetric monoidal functor with the free functor $F$ as left adjoint:
 
 If we take $(.)^{\circ} := id$ and $\kappa := \varepsilon$, the counit of the adjunction, one has a basic situation
 with $G : {\bf Mon}_{comm} \to {\bf Mon}$ that embeds the category of commutative monoids into the the whole category of monoids.
-By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure iff $\mathsf{M}$ is commutative as a monoid.
+By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure only if $\mathsf{M}$ is commutative as a monoid.
 
-\subsection{Generalised Sweedler dual of a bialgebra}
+\begin{lemma}
+  Let $(()^{\circ}, \kappa)$, then for each $\mathcal{D}$-monoid $\mathsf{A} = (A, m, e) \in {\bf Mon}\mathcal{D}$
+  there is a triple $\mathsf{A}^{\bullet} = (A^{\circ}, m^{\bullet}, e^{\bullet})$
+  induced $\mathsf{A}$ from $\kappa_{\mathsf{A}}$ such that
+  \begin{enumerate}
+    \item The composite $\kappa_A \otimes \kappa_A \circ \lambda_{A, A}$ is epic
+    \item The composite $\kappa_A \otimes \kappa_A \otimes A \circ \lambda_{A, A, A}$ is epic
+  \end{enumerate}
+  then
+  \begin{enumerate}
+    \item $\mathsf{A}^{\bullet}$ is a monoid and therefore a unique induced quotient of $\mathsf{A}$.
+    \item The assignment $\mathsf{A} \mapsto \mathsf{A}^{\bullet}$ defines a lift of $(()^{\circ}, \kappa)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{definition}
+  Let $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a normal lax (oplax) monoidal functor 
+  (i.e. $\mathsf{m}_{\mathds{1}}$ is iso). $C \in \mathcal{C}$ is $\mathsf{F}$-strong if 
+  $\mathsf{m}_{C,C}$ and $\mathsf{m}_{C \otimes C,C}$ are invertible. Let 
+  $\mathcal{C}_{\mathsf{F}}$ denote the full subcategory of $\mathcal{C}$ spanned by $\mathsf{F}$-strong objects.
+\end{definition}
+
+\begin{prop}
+  $\mathsf{G} = (G, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ admitting a monoidal adjunction
+  $\mathsf{F} \dashv \mathsf{G}$ with the counit $\varepsilon$. Assume the oplax monoidal 
+  left adjoint $\mathsf{F} = (F, \mathsf{n})$ is normal. Then the following holds for every 
+  $\mathsf{P} = (P, p, u)$ such that $P$ is $F$-strong:
+
+  \begin{enumerate}
+    \item The triple $\overline{\mathsf{P}} = (FP, \overline{p}, \overline{u})$ is a monoid in $\mathcal{C}$
+    where
+    \begin{center}
+      $\overline{p} := \mathsf{F}P \otimes \mathsf{F}P \xrightarrow{\mathsf{n}_{P,P}^{-1}} \mathsf{F}(P \otimes P) \xrightarrow{\mathsf{F}p} \mathsf{F}P$,
+
+      $\overline{u} := \mathds{1} \xrightarrow{\mathsf{n}^{-1}_{\mathds{1}}} \mathsf{F}\mathds{1} \xrightarrow{\mathsf{F}u} \mathsf{F} P$.
+    \end{center}
+    \item For every monoid $\mathsf{M} = (M, m, e)$ in $\mathcal{C}$,
+    the adjunction isomorphism
+    \[
+    \mathcal{C}(\mathsf{F}P, M) \cong \mathcal{D}(P, \mathsf{G}M)
+    \]
+    restricts to the isomorphism
+    \[
+    {\bf Mon}\mathcal{C}(\widehat{\mathsf{F}}\mathsf{P}, \mathsf{M}) \cong {\bf Mon}\mathcal{D}(\mathsf{P}, \mathsf{G}\mathsf{M}).
+    \]
+  \end{enumerate}
+\end{prop}
+
+\begin{proof}
+  The first statement is not that difficult, so let us prove the second one.
+
+  First of all, let us show that for a $\mathsf{P} = (P, p, u)$ in ${\bf Mon}\mathcal{D}$ where $P$ is $\mathsf{F}$-strong
+  and a map $f : P \to \mathsf{G} M$ is a monoid morphism $f : \mathsf{P} \to \mathsf{G} \mathsf{M}$ 
+  iff a map $\overline{f} : \mathsf{F}P \to M$ is a monoid morphism $\overline{f} : \overline{\mathsf{P}} \to \mathsf{M}$
+  where $\overline{f}$ is the composite:
+  \[
+  \mathsf{F} P \xrightarrow{\mathsf{F}f} \mathsf{F} \mathsf{G} M \xrightarrow{\varepsilon_M} M
+  \]
+  But the preservation of multiplication for both implications follows from the following implications:
+  \[
+  \begin{tikzcd}
+  P \otimes P \ar[dd, "p"'] \ar[rr, "f \otimes f"] && \mathsf{G}M \otimes \mathsf{G}M \ar[d, "\mathsf{m}_{M,M}"]\\
+  && \mathsf{G}(M \otimes M) \ar[d, "\mathsf{G}\mathsf{m}"] \\
+  P \ar[rr,"f"'] && \mathsf{G}M
+  \end{tikzcd}
+  \]
+  \[
+  \begin{tikzcd}
+    \mathsf{F}P \otimes \mathsf{F}P \ar[dd, "\mathsf{n}^{-1}_{P,P}"'] \ar[rr, "\mathsf{F} f^{\otimes 2}"] && \mathsf{F}\mathsf{G} M \otimes \mathsf{F} \mathsf{G} M \ar[rr, "\varepsilon_M \otimes \varepsilon_M"] && M \otimes M \ar[dddddd, "m"] \\
+    \\
+    \mathsf{F}(P \otimes P) \ar[dddd, "\mathsf{F}p"'] \ar[rr, "\mathsf{F}(f \otimes f)'"] && \mathsf{F}(\mathsf{G} M \otimes \mathsf{G} M) \ar[dd, "\mathsf{F}(\mathsf{m}_{\mathsf{G} M, \mathsf{G} M})"'] \ar[uu, "\mathsf{n}_{\mathsf{G} M, \mathsf{G} M}"] \\
+    \\
+    && \mathsf{F}\mathsf{G} (M \otimes M) \ar[dd, "\mathsf{F} \mathsf{G} m"] \ar[uuuurr, "\varepsilon_{M \otimes M}"] \\
+    \\
+    \mathsf{F}P \ar[rr, "\mathsf{F} f"'] && \mathsf{F}\mathsf{G}M \ar[rr, "\varepsilon_M"'] && M
+  \end{tikzcd}
+  \]
+
+  The part with the preservation of unit is similar.
+\end{proof}
+
+Every adjunction $\mathcal{C} \xrightarrow{\mathsf{F}} \mathcal{D} \xrightarrow{\mathsf{G}} \mathsf{C}$
+with unit $\eta : 1_{\mathcal{D}} \Rightarrow \mathsf{G} \mathsf{F}$ and counit
+$\varepsilon : \mathsf{G} \mathsf{F} \Rightarrow 1_{\mathcal{C}}$ induces, by restriction and corestriction,
+established the equivalence $\operatorname{Fix}(\eta) \simeq \operatorname{Fix}(\varepsilon)$
+between the corresponding full subcategories of fixed points.
 
 
 
