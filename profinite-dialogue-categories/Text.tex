@@ -1862,7 +1862,60 @@ $\varepsilon : \mathsf{G} \mathsf{F} \Rightarrow 1_{\mathcal{C}}$ induces, by re
 established the equivalence $\operatorname{Fix}(\eta) \simeq \operatorname{Fix}(\varepsilon)$
 between the corresponding full subcategories of fixed points.
 
+Let us discuss how fixed points of units and counits are arranged for monoidal adjunctions.
+Let $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor so it forms an adjunction
+$\mathsf{F} \dashv \mathsf{G}$ with oplax $\mathsf{F}$. As an example, let us consider 
+the adjunction for the monoidal dualisation functor $(.)^* : {\bf Mod}^{op}_R \to {\bf Mod}_R$, restricting to
+the dual equivalence:
+\[
+{}_{fgp} {\bf Mod}^{op}_R \simeq {}_{fgp} {\bf Mod}_R
+\]
+where ${}_{fgp} {\bf Mod}_R$ is the category of finitely generated projective modules. If we lift 
+this equivalence to the monoid level, then we get
+\[
+{}_{fgp} {\bf Coalg}^{op}_R \simeq {}_{fgp} {\bf Alg}_R
+\]
+for the categories of finite dimensional $R$-coalgebras and $R$-algebras respectively.
+The functor ${\bf Coalg}^{op}_R \to {\bf Alg}_R$ induced by $(.)^*$ has a left adjoint.
+It is known for $R = k$ that this adjunction induces the equivalence 
+\[
+{}_{fgp} {\bf Mod}^{op}_k \simeq {}_{fgp} {\bf Mod}_k
+\]
+but one can generalise it affirmatively for any commutative ring $R$.
 
+\begin{lemma}
+  If $A \in {\bf Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{G}}$, then $\mathsf{G}A \in \mathcal{D}_{\mathsf{F}}$.
+  Conversely, $B \in {\bf Fix}(\eta) \cap \mathcal{D}_{\mathsf{F}}$ if and only if 
+  $A \otimes A \in \operatorname{Fix}(\varepsilon)$.
+\end{lemma}
+
+\begin{prop}
+  Let $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor with a normal oplax left adjoint $\mathsf{F}$.
+  Assume the induced functor $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ 
+  also have a left adjoint $\mathsf{F} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$. 
+  Take any strictly full subcategory 
+  $\mathcal{C}' \in \operatorname{Fix}(\varepsilon) \mathcal{C}_{\mathsf{G}}$ such that
+  if $A \in \mathcal{C}'$, then $A \otimes A \in  \mathcal{C}'$. 
+  Let $\mathcal{D}'$ be the strictly full subcategory of $\mathcal{D}$ spanned $\mathsf{G}A$
+  for $A \in \mathcal{C}'$. Then the following is satisfied:
+  \begin{enumerate}
+    \item the functors $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ and 
+    $\mathsf{F} : \mathcal{D} \to \mathcal{C}$ can be restricted
+    to
+    \[
+    \mathcal{C}' \xrightarrow{\mathsf{G}'} \mathcal{D}  \xrightarrow{\mathsf{F}'} \mathcal{C}
+    \]
+    providing equivalence $\mathcal{C}' \simeq \mathcal{D}'$.
+    \item The functors $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
+    and $\widehat{\mathsf{F}} : {\bf Mon}\mathcal{D}_{\mathsf{F}} \to {\bf Mon}\mathcal{C}$ can be restricted 
+    to 
+    \[
+    {\bf Mon}\mathcal{C}' \xrightarrow{\mathsf{G}'} {\bf Mon}\mathcal{D}' \xrightarrow{\widehat{\mathsf{F}}'} {\bf Mon}\mathcal{C}'
+    \]
+    establishing the equivalence ${\bf Mon}\mathcal{C}' \simeq {\bf Mon}\mathcal{D}'$.
+    \item $\widehat{\mathsf{F}}'$ is the restriction of $\mathsf{F} : {\bf Mon} \mathcal{D} \to {\bf Mon} \mathcal{C}$.
+  \end{enumerate}
+\end{prop}
 
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
@@ -2179,6 +2232,8 @@ Several examples of Lamarche-Seely categories:
   \item ...
   \item ...
 \end{itemize}
+
+\subsection{Exponential Negation via Sweedler Duals}
 
 \section{Current Questions}
 \begin{itemize}
