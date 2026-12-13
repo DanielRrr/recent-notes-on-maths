@@ -1889,7 +1889,7 @@ but one can generalise it affirmatively for any commutative ring $R$.
   $A \otimes A \in \operatorname{Fix}(\varepsilon)$.
 \end{lemma}
 
-\begin{prop}
+\begin{prop}~\label{prop:dual}
   Let $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor with a normal oplax left adjoint $\mathsf{F}$.
   Assume the induced functor $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ 
   also have a left adjoint $\mathsf{F} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$. 
@@ -1916,6 +1916,81 @@ but one can generalise it affirmatively for any commutative ring $R$.
     \item $\widehat{\mathsf{F}}'$ is the restriction of $\mathsf{F} : {\bf Mon} \mathcal{D} \to {\bf Mon} \mathcal{C}$.
   \end{enumerate}
 \end{prop}
+
+\begin{example}
+  $ $
+  \begin{enumerate}
+    \item Let $\mathcal{C}$ be a symmetric monoidal closed category and let ${}_{cd} \mathcal{C}$
+    be a full subcategory of $\mathcal{C}$ spanned by all reflexive dualisable objects, then
+    ${}_{cd} \mathcal{C}$ and its dual can be chosen as $\mathcal{D}'$ and $\mathcal{C}'$
+    in Proposition~\ref{prop:dual}.
+    \item Let $R$ be a commutative ring. Take the dualisation functor $(.)^* : {\bf Mod}^{op}_R \to {\bf Mod}_R$
+    as $\mathcal{G}$. One has ${}_{fgp} {\bf Mod}_R = {}_{rd} {\bf Mod}_R$.
+    Since the dual of a finitely generated projective module is finitely generated projective
+    ${}_{fgp} {\bf Mod}_R$ and its dual can be taken as $\mathcal{D}'$ and $\mathcal{C}'$
+    in Proposition~\ref{prop:dual}.
+
+    Proposition~\ref{prop:dual} also yields the duality 
+    \[
+    {}_{fgp} {\bf Coalg}^{op}_R \simeq {}_{fgp} {\bf Alg}_R.
+    \]
+    which, obviously, also holds for any field $k$ as well.
+    \item Let $R$ be a ring, not necessarily commutative. Take as $\mathcal{G}$ the left self-dualisation functor
+    for the category ${}_R {\bf Mod}_R$ of $(R,R)$-bimodules, and it has the right self-dualisation functor
+    as a left adjoint. The following holds for ${}_R {\bf FGP}$ and ${\bf FGP}_R$, the categories 
+    of finitely generated projective left and right $R$-modules. $\mathcal{G}$ maps ${}_R {\bf FGP}^{op}$
+    into ${\bf FGP}_R$ and also 
+    ${}_R {\bf FGP}^{op} \subset \operatorname{Fix}(\varepsilon) \cap {}_R {{\bf Mod}_R}_{\mathsf{G}}$
+    and ${\bf FGP}_R \subset \operatorname{Fix}(\eta) \cap {}_R {{\bf Mod}_R}_{\mathsf{F}}$.
+
+    The dual equivalence ${}_R {\bf FGP}^{op} \simeq {\bf FGP}_R$ obtained by applying Proposition~\ref{prop:dual}
+    is the dual equivalence ${}_{fgp} {\bf Coring}^{op}_R \simeq {}_{fgp} {\bf Ring}_{R^{op}}$
+    for the categories of $R$-corings and $R^{op}$-rings, which are finitely generated projective 
+    as left and right $R$-modules respectively.
+  \end{enumerate}
+\end{example}
+
+\subsection{Symmetric Monoidal Functors}
+
+\begin{prop}
+  The self-dualisation functor of a symmetric monoidal closed category is a normal symmetric monoidal functor.
+\end{prop}
+\begin{proof}
+  The key observation is that the following diagram commutes:
+  \[
+  \begin{tikzcd}
+    {[A, \mathds{1}]} \otimes {[B, \mathds{1}]} \ar[rr, "\mathsf{m}_{A,B}"] \ar[d, "\sigma"'] && {[A \otimes B, \mathds{1}]} \ar[d, "D \sigma"] \\
+    {[B, \mathds{1}]} \otimes {[A, \mathds{1}]} \ar[rr, "\mathsf{m}{B,A}"'] && {[B \otimes A, \mathds{1}]}
+  \end{tikzcd}
+  \]
+  where $\mathsf{m}_{A,B} : {[A, \mathds{1}]} \otimes {[B, \mathds{1}]} \to {[A \otimes B, \mathds{1}]}$ is given by transposing the following composite:
+  \[
+  \begin{tikzcd}
+    {[A, \mathds{1}]} \otimes {[B, \mathds{1}]} \otimes A \otimes B \ar[rr, "1 \otimes \sigma \otimes 1"] && {[A, \mathds{1}]} \otimes A \otimes {[B, \mathds{1}]} \otimes B \ar[r, "ev \otimes ev"] & \mathds{1} \otimes \mathsf{1} \ar[r, "\cong"] & \mathds{1}
+  \end{tikzcd}
+  \]
+\end{proof}
+
+Recall that if $\mathcal{C}$ is a symmetric monoidal category, so is ${\bf Mon}\mathcal{C}$.
+Let $\mathsf{F} = (F, \mathsf{m})$ be a symmetric monoidal functor, then we have a symmetric lax monoidal
+transformation $\mathsf{F}_1 \Rightarrow \mathsf{F}_2$ where
+\begin{center}
+  $\mathsf{F}_1 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{\mathsf{F} \times \mathsf{F}} {\bf Mod}\mathcal{D} \times {\bf Mod}\mathcal{D} \xrightarrow{\otimes} {\bf Mod}\mathcal{D}$
+
+  $\mathsf{F}_2 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{\otimes} {\bf Mod}\mathcal{C} \xrightarrow{\mathsf{F}} {\bf Mod}\mathcal{D}$
+\end{center}
+\begin{prop} Let $\mathcal{C}$ and $\mathcal{D}$ be symmetric monoidal categories,
+  \begin{enumerate}
+  \item $\mathsf{F} = (F, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a symmetric monoidal functor, then for each 
+  $\mathsf{M}, \mathsf{N} \in {\bf Mon}\mathcal{C}$ and the morphisms
+  $\mathsf{m}_{M,N} : \mathsf{F}\mathsf{M} \otimes \mathsf{F}\mathsf{N} \to \mathsf{F}(\mathsf{M} \otimes \mathsf{N})$
+  and the morphism $\mathsf{m}_{\mathds{1}} : \mathds{1} \to \mathsf{F} \mathds{1}$ are monoid morphisms.
+  Therefore $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ is a symmetric lax monoidal functor.
+  \item The dual monoid $D : ({\bf Comon}\mathcal{C})^{op} \to {\bf Mon}\mathcal{C}$ is a symmetric monoidal functor.
+  \end{enumerate}
+\end{prop}
+
+\subsection{Sweedler Dual for Bimonoids}
 
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
