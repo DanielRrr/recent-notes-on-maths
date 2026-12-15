@@ -1635,13 +1635,13 @@ Let $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a lax monoidal f
 with a left adjoint $\mathsf{G} : \mathcal{D} \to \mathcal{C}$ (and thefefore $\mathsf{G}$ is oplax monoidal)
 with unit $\eta$ and counit $\varepsilon$. Its induced functor 
 $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ has a left adjoint $\mathsf{F}'$:
-\[
+\begin{equation}~\label{monoid:adjuction}
 \begin{tikzcd}
   {\bf Mon}\mathcal{C} \ar[dd, "|.|"'] \ar[rr, "\mathsf{F}"'] && {\bf Mon}\mathcal{D} \ar[dd, "|.|"] \ar[ll, bend right = 25, "\mathsf{G}"'] \\
   \\
   \mathcal{C} \ar[rr, "\mathsf{F}"'] && \mathcal{D} \ar[ll, bend right = 25, "\mathsf{F}'"']
 \end{tikzcd}
-\]
+\end{equation}
 
 If such a left adjoint exists, then there is a natural transformation for $M \in {\bf Mon}\mathcal{C}$
 $\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characterised by the following commutative diagram:
@@ -1894,7 +1894,7 @@ but one can generalise it affirmatively for any commutative ring $R$.
   Assume the induced functor $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ 
   also have a left adjoint $\mathsf{F} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$. 
   Take any strictly full subcategory 
-  $\mathcal{C}' \in \operatorname{Fix}(\varepsilon) \mathcal{C}_{\mathsf{G}}$ such that
+  $\mathcal{C}' \in \operatorname{Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{G}}$ such that
   if $A \in \mathcal{C}'$, then $A \otimes A \in  \mathcal{C}'$. 
   Let $\mathcal{D}'$ be the strictly full subcategory of $\mathcal{D}$ spanned $\mathsf{G}A$
   for $A \in \mathcal{C}'$. Then the following is satisfied:
@@ -1990,7 +1990,78 @@ transformation $\mathsf{F}_1 \Rightarrow \mathsf{F}_2$ where
   \end{enumerate}
 \end{prop}
 
-\subsection{Sweedler Dual for Bimonoids}
+\subsection{Sweedler Dual for Bialgebras}
+
+Let $\mathcal{C}$ be a symmetric monoidal category, then the category of bialgebras is given as
+\[
+{\bf Bialg}\mathcal{C} := {\bf Mon}({\bf Comon}\mathcal{C}) = {\bf Comon}({\bf Mon}\mathcal{C}).
+\]
+
+\begin{prop}~\label{bimon:adjunction}
+  Assume we are given a situation like in~(\ref{monoid:adjuction}), then the oplax left adjoint 
+  $\mathsf{G}$ of the induced functor $\mathsf{F}$ mapping bimonoids to bimomoids.
+  That is, $\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ induces
+  $\mathsf{G} : {\bf Bimon}\mathcal{D} \to {\bf Bimon}\mathcal{C}$ making the following square commute:
+  \[
+  \begin{tikzcd}
+    {\bf Bimon}\mathcal{D} \ar[rr, "\mathsf{G}"] \ar[d, "|.|"'] && {\bf Bimon}\mathcal{C}  \ar[d, "|.|"] \\
+    {\bf Mon}\mathcal{D}  \ar[rr, "\mathsf{G}"'] && {\bf Mon}\mathcal{C}
+  \end{tikzcd}
+  \]
+\end{prop}
+If we specialise to proposition to the dualisation functor ${\bf Mod}^{op}_R \to {\bf Mod}_R$ and recall
+that ${\bf Bialg}_R = {\bf Bialg}({\bf Mod}_R)$, then we will have the following:
+\begin{prop}
+  Let $R$ be a commutative ring $R$, then the generalised Sweedler functor
+  $\mathsf{Sw} : {\bf Alg}_R \to {\bf Coalg}^{op}_R$ maps bialgebras to bialgebras.
+\end{prop}
+The classical Sweedler finite dual functor also sends Hopf algebras to Hopf algebras, this is how it can be generalised.
+\begin{prop}
+Let $\mathsf{H} = (H, m, e, \Delta, \varepsilon)$ be a Hopf monoid in an SMC $\mathcal{D}$ 
+with an antipode $S : (H, m, e) \to (H, m, e)^{op}$,
+then $\mathsf{G} \mathsf{H}$ is a Hopf monoid with the antipode $\mathsf{G} S$, provided that $\kappa_{(H, m, e)}$ is epic in $\mathcal{C}$.
+\end{prop}
+\begin{proof}
+  Given a Hopf monoid $\mathsf{H} = (H, m, e, \Delta, \varepsilon, S)$.
+  Let $\mathsf{H}_m$ denote the monoid reduct $(H, m, e)$ of $\mathsf{H}$
+  and let $(C, c, n)$ denote $\mathsf{G} \mathsf{H}_m$. Put $\mathsf{G} \mathsf{H} = (\mathsf{G} \mathsf{H}_m, \widetilde{\Delta}, \widetilde{\varepsilon})$ where
+  \begin{itemize}
+    \item $\widetilde{\Delta} = \mathsf{G}\mathsf{H}_m \xrightarrow{\mathsf{G}\Delta} \mathsf{G}(\mathsf{H}_m \otimes \mathsf{H}_m) \xrightarrow{\mathsf{n}_{\mathsf{H}_m, \mathsf{H}_m}} \mathsf{G}\mathsf{H}_m \otimes \mathsf{G}\mathsf{H}_m$,
+    \item $\widetilde{\widetilde{\varepsilon}} = \mathsf{G}\mathsf{H}_m \xrightarrow{\mathsf{G}\varepsilon} \mathsf{G} \mathds{1} \xrightarrow{\mathsf{n}_{\mathds{1}}} \mathds{1}$.
+  \end{itemize}
+  Then we have a monoid $(\mathsf{F} (\mathsf{G} \mathsf{H}_m), \widetilde{m}, \widetilde{e})$
+  where
+  \begin{itemize}
+    \item $\widetilde{m} = \mathsf{F} (\mathsf{G} \mathsf{H}_m) \otimes \mathsf{F} (\mathsf{G} \mathsf{H}_m) \xrightarrow{\mathsf{m}_{\mathsf{F} (\mathsf{G} \mathsf{H}_m),\mathsf{F} (\mathsf{G} \mathsf{H}_m)}} \mathsf{F} (\mathsf{G} \mathsf{H}_m \otimes \mathsf{G} \mathsf{H}_m) \xrightarrow{\mathsf{F} c} \mathsf{F} \mathsf{G} \mathsf{H}_m$,
+    \item $\widetilde{e} = \mathds{1} \xrightarrow{\mathsf{m}_{\mathds{1}}} \mathsf{F} \mathds{1} \xrightarrow{\mathsf{F} n} \mathsf{F} (\mathsf{G} \mathsf{H}_m)$
+  \end{itemize}
+  The antipode $S$ of $\mathsf{H}$ is a monoid morphism $S : \mathsf{H}_m \to \mathsf{H}^{op}_m$
+  in $\mathsf{D}$, so there is a monoid morphism $\mathsf{G}S : \mathsf{G}\mathsf{H}_m \to \mathsf{G}(\mathsf{H}_m)^{op}$, so one routinely checks that the following square commutes:
+  \[
+  \begin{tikzcd}
+    \mathsf{G}\mathsf{H}_m \ar[rr, "\mathsf{G}\Delta"] \ar[dd, "\mathsf{G} e"'] && \mathsf{G}(\mathsf{H}_m \otimes \mathsf{H}_m) \ar[rr, "\mathsf{n}_{\mathsf{H}_m, \mathsf{H}_m}"] && \mathsf{G}\mathsf{H}_m \otimes \mathsf{G}\mathsf{H}_m \ar[dd, "\mathsf{G}S \otimes 1"] \\
+    \\
+    \mathsf{G} \mathds{1} \ar[dd, "\mathsf{n}_{\mathds{1}}"'] &&&& \mathsf{G}\mathsf{H}_m \otimes \mathsf{G}\mathsf{H}_m \ar[dd, "c"] \\
+    \\
+    \mathds{1} \ar[rrrr, "n"'] &&&&  \mathsf{G}\mathsf{H}_m
+  \end{tikzcd}
+  \]
+\end{proof}
+
+Also we have:
+\begin{prop}
+  Let $\mathsf{F} : \mathcal{C} \to \mathcal{D}$ be a symmetric monoidal functor, where $\mathcal{C}$ and $\mathcal{D}$
+  are closed and $\mathcal{D}$ is locally presentable. Let $\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ be the 
+  oplax monoidal left adjoint induced by $\mathsf{F}$. Then:
+  \begin{enumerate}
+    \item the induced functor $\mathsf{F} :  {\bf Bialg}\mathcal{D} \to {\bf Bialg}\mathcal{C}$ has a right adjoint,
+    \item If the natural transformation $\kappa$ and tensor squaring in $\mathcal{C}$ and $\mathcal{D}$
+    preserves extremal epimorphisms, then the induced functor $\mathsf{F} :  {\bf Hopf}\mathcal{D} \to {\bf Hopf}\mathcal{C}$
+    has a right adjoint.
+  \end{enumerate}
+\end{prop}
+
+\subsection{Constructing a left adjoint}
 
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
