@@ -2063,6 +2063,65 @@ Also we have:
 
 \subsection{Constructing a left adjoint}
 
+\begin{theorem}
+  Given a basic situation $((.)^{\circ}, \kappa)$, assume the functor $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
+  has a left adjoint $\mathsf{G}$ such that:
+  \begin{enumerate}
+    \item $(.)^{\circ}$ is liftable to the functor $(.)^{\bullet} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$.
+    \item $\mathsf{A}^{\bullet}$ is the smallest induced quotient of $\mathsf{A}$ for each $\mathsf{A} \in {\bf Mon}\mathcal{C}$.
+    \item For each $\mathsf{A} \in {\bf Mon}\mathcal{C}$, the morphism $\kappa_{\mathsf{A}} \otimes \kappa_{\mathsf{A}}$ is epimorphic.
+  \end{enumerate}
+
+  then $\mathsf{F} A = \mathsf{A}^{\bullet}$ for each $\mathsf{A} \in {\bf Mon}\mathcal{C}$.
+\end{theorem}
+
+\begin{lemma}
+  For every monoid $\mathsf{C} = (C, m, e)$ from ${\bf Mon}\mathcal{D}$, the counit 
+  $\varepsilon_{\mathcal{C}} : \mathsf{G} \mathsf{F} \mathsf{C} \to \mathsf{C}$ factors as
+  \[
+  \mathsf{G} \mathsf{F} C \xrightarrow{\kappa_{\mathsf{F} \mathsf{C}}} (\mathsf{F} \mathsf{C})^{\circ} \xrightarrow{\epsilon_{\mathsf{C}}} C
+  \]
+  with a monoid morphism $\epsilon_{\mathsf{C}} : (\mathsf{F} \mathsf{C})^{\bullet} \to \mathsf{C}$.
+\end{lemma}
+\begin{proof}
+  One has:
+  \[
+  \begin{tikzcd}
+    \mathsf{F}' (\mathsf{F} C \otimes \mathsf{F} C) \ar[dd, "\mathsf{n}_{\mathsf{F} C, \mathsf{F} C}"'] \ar[rr, "\mathsf{F}'(\mathsf{m}_{C,C})"] && \mathsf{F}' \mathsf{F} (C \otimes C) \ar[rr, "\mathsf{F}' \mathsf{F}(m_C)"] && \mathsf{F}' \mathsf{F} C \ar[dd, "\kappa_{\mathsf{F} \mathsf{C}}"] \\
+    \\
+    \mathsf{F}' \mathsf{F} C \otimes \mathsf{F}' \mathsf{F} C \ar[rr, "\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}"'] && (\mathsf{F} \mathsf{C})^{\circ} \otimes (\mathsf{F} \mathsf{C})^{\circ} \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\circ}}"'] && (\mathsf{F} \mathsf{C})^{\circ}
+  \end{tikzcd}
+  \]
+
+As far as $\mathsf{C}$ is induced by $\rho_C$, one concludes the minimality condition on $(\mathsf{F}\mathsf{C})^{\bullet}$
+there exists a unique morphism $\varepsilon_{\mathsf{C}} : (\mathsf{F}\mathsf{C})^{\bullet} \to C$ such that
+$\rho_C = \varepsilon_{\mathsf{C}} \circ \kappa_{\mathsf{F}\mathsf{C}}$ and also
+\[
+\begin{tikzcd}
+  \mathsf{F}' \mathsf{F} C \otimes \mathsf{F}' \mathsf{F} C \ar[dd, "\varepsilon_C"'] \ar[rr, "\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \otimes (\mathsf{F} \mathsf{C})^{\bullet} \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\circ}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
+  \\
+  C \otimes C \ar[rrrr, "m"'] &&&& C
+\end{tikzcd}
+\]
+$\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}$ is epimorphism by Condition 2, so we also have:
+\[
+\begin{tikzcd}
+  (\mathsf{F} \mathsf{C})^{\bullet} \otimes (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}} \otimes \varepsilon_{\mathsf{C}}"'] \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\bullet}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
+  \\
+  C \otimes C \ar[rr, "m"'] && C
+\end{tikzcd}
+\]
+and thus $\varepsilon_{\mathsf{C}}$ preserves multiplication.
+The fact that $\varepsilon_{\mathsf{C}}$ preserves units following from the following diagram:
+\[
+\begin{tikzcd}
+  \mathsf{F}' \mathsf{F} \mathds{1} \ar[dd, bend right, "\varepsilon_{\mathds{1}}"] \ar[rr, "\mathsf{F}' \mathsf{F} e"] && \mathsf{F}' \mathsf{F} C \ar[d, "\kappa_{\mathsf{F} \mathsf{C}}"'] \ar[dd, bend left, "\varepsilon_C"] \\
+  \mathsf{F}' \mathds{1} \ar[d, "\mathsf{n}_{\mathds{1}}"] \ar[u, "\mathsf{F}' \mathsf{m}_{\mathds{1}}"'] && \mathsf{G} \mathsf{F} \mathsf{C} \ar[d, "\varepsilon_{\mathsf{C}}"'] \\
+  \mathds{1} \ar[rr, "e"'] \ar[urr, "e^{\bullet}"] && C
+\end{tikzcd}
+\]
+\end{proof}
+
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
   A dialogue category is a monoidal category $(\mathcal{C}, \otimes, \mathds{1})$ equipped with an object $\bot$ along with a family
