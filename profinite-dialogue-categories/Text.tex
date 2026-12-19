@@ -1561,7 +1561,7 @@ by studing the \emph{generalised Sweedler dual functor}.
 
 Fix a monoidal closed category $\mathcal{C}$, also 
 fix the left semi-dualisation functor $[. , \mathds{1}]_l : \mathcal{C}^{op} \to \mathcal{C}$
-and $[. , \mathds{1}]_r : \mathcal{C} \to \mathcal{C}^{op}$
+and $[. , \mathds{1}]_r : \mathcal{C} \to \mathcal{C}^{op}$.
 
 \begin{prop}
   $ $
@@ -1582,7 +1582,7 @@ and $[. , \mathds{1}]_r : \mathcal{C} \to \mathcal{C}^{op}$
   the left and the right dual monoid functors making the below diagram commute:
   \[
   \begin{tikzcd}
-    {\bf Mon} \mathcal{C}^{op} \ar[dd, "|.|"'] \ar[rr, bend left=20, "D_l"] \ar[rr, bend right=20, "D_r"'] && {\bf Mon} \ar[dd, "|.|"] \\
+    {\bf Mon} \mathcal{C}^{op} \ar[dd, "|.|"'] \ar[rr, bend left=20, "D_l"] \ar[rr, bend right=20, "D_r"'] && {\bf Mon} \mathcal{C} \ar[dd, "|.|"] \\
     \\
     \mathcal{C}^{op} \ar[rr, bend left=20, "{[. , \mathds{1}]}_l"] \ar[rr, bend right=20, "{[. , \mathds{1}]}_r"']  && \mathcal{C}
   \end{tikzcd}
@@ -1601,7 +1601,7 @@ commutative ring $R$, $D_l$ and $D_r$ are the \emph{dual ring functors}:
 {\bf Coring}^{op}_R = {\bf Comon}({}_R {\bf Mod}^{op}_R) \to {\bf Mon}({}_R {\bf Mod}_R) = {\bf Ring}_{R^{op}}
 \]
 
-\begin{definition} Assume $\mathcal{C}$ is symmetric.
+\begin{definition} Let $\mathcal{C}$ be a symmetric monoidal closed category.
  An object $K \in \mathcal{C}$ is \emph{reflexive dualisable} if $D K$ is a dual of $K$,
  by means of the evaluation $DK \otimes K \to \mathds{1}$, and the adjunction unit $K \to DDK$
  is an isomorphism.
@@ -1616,6 +1616,20 @@ If we take $\mathcal{C} = {\bf Vect}_k$, the dual algebra functor
 $D : {\bf Coalg}^{op}_k \to {\bf Alg}_k$ has a left adjoint $(.)^{\bullet} : {\bf Alg}_k \to {\bf Coalg}^{op}_k$,
 known as the \emph{finite dual} functor, or, \emph{Sweedler} dual functor. 
 
+Let $\mathsf{A} \in {\bf Alg}_k$ be a $k$-algebra, let $\mathsf{A}^{\circ}$ denote the underlying vector space of $\mathsf{A}^{\bullet}$,
+the following is satisfied:
+\begin{enumerate}
+  \item $\mathsf{A}^{\circ}$ is a subspace of $A^*$,
+  \item If $A$ is finite dimensional, then $\mathsf{A}^{\circ} = A^*$. Besides, 
+  the adjunction $(.)^{\bullet} \dashv D$ lifts to the dual equivalence ${}_{fd} {\bf Coalg}^{op}_k \simeq {}_{fd} {\bf Alg}_k$
+  between the opposite subcategory of finite dimensional $k$-coalgebras and the subcategory of finite dimensional $k$-algebras
+  lifted from the dual equivalence ${}_{fd} {\bf Vect}^{op}_k \simeq {}_{fd} {\bf Vect}_k$.
+  \item If $\mathsf{A}$ is the underlying algebra with the Hopf algebra structure, then 
+  there is a Hopf algebra structure on $\mathsf{A}^{\bullet}$.
+\end{enumerate}
+
+The following is from \cite[Proposition 47]{porst2015formal}.
+
 \begin{prop}
 The dual monoid functors of any monoidally locally presentable closed category have left adjoints.
 \end{prop}
@@ -1625,31 +1639,33 @@ As a corollary, we have:
   Let $R$ be a ring.
 
   \begin{enumerate}
-    \item If $R$ is commutative, the dual algebra functor has a left adjoint 
+    \item If $R$ is commutative, the dual algebra functor $D : {\bf Coalg}^{op}_R \to {\bf Alg}_R$ has a left adjoint 
     $\mathsf{Sw} : {\bf Alg}_R \to {\bf Coalg}^{op}_R$.
     \item The left and right dual ring functors have left adjoints ${\bf Ring}_{R^{op}} \to {\bf Coring}_R^{op}$.
   \end{enumerate}
 \end{prop}
 
 Let $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a lax monoidal functor
-with a left adjoint $\mathsf{G} : \mathcal{D} \to \mathcal{C}$ (and thefefore $\mathsf{G}$ is oplax monoidal)
+with a left adjoint $(\mathsf{G}, \mathsf{n}) : \mathcal{D} \to \mathcal{C}$ (and thefefore $\mathsf{G}$ is oplax monoidal)
 with unit $\eta$ and counit $\varepsilon$. Its induced functor 
-$\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ has a left adjoint $\mathsf{F}'$:
+${\bf Mon}\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ has a left adjoint ${\bf Mon}\mathsf{G}$:
 \begin{equation}~\label{monoid:adjuction}
 \begin{tikzcd}
-  {\bf Mon}\mathcal{C} \ar[dd, "|.|"'] \ar[rr, "\mathsf{F}"'] && {\bf Mon}\mathcal{D} \ar[dd, "|.|"] \ar[ll, bend right = 25, "\mathsf{G}"'] \\
+  {\bf Mon}\mathcal{C} \ar[dd, "|.|"'] \ar[rr, "{\bf Mon}\mathsf{F}"'] && {\bf Mon}\mathcal{D} \ar[dd, "|.|"] \ar[ll, bend right = 25, "{\bf Mon}\mathsf{G}"'] \\
   \\
-  \mathcal{C} \ar[rr, "\mathsf{F}"'] && \mathcal{D} \ar[ll, bend right = 25, "\mathsf{F}'"']
+  \mathcal{C} \ar[rr, "\mathsf{F}"'] && \mathcal{D} \ar[ll, bend right = 25, "\mathsf{G}"']
 \end{tikzcd}
 \end{equation}
 
-If such a left adjoint exists, then there is a natural transformation for $M \in {\bf Mon}\mathcal{C}$
-$\mathsf{F}'|M| \xrightarrow{\kappa_M} |\mathsf{G} M|$ characterised by the following commutative diagram:
+If such a left adjoint exists, then there is a natural transformation for $\mathsf{M} \in {\bf Mon}\mathcal{D}$
+\[
+\mathsf{G}|\mathsf{M}| \xrightarrow{\kappa_{\mathsf{M}}} |{\bf Mon}\mathsf{G} M| 
+\]
+characterised by the following commutative diagram:
 \[
 \begin{tikzcd}
-  \lvert M\rvert \ar[rr, "\eta_{\lvert M\rvert}"] \ar[drr, "\lvert\eta_{M}\rvert"']
-    && \mathsf{F}\mathsf{G}\lvert M\rvert \ar[d, "\mathsf{F}\kappa_M"] \\
-  && \lvert\mathsf{F}\mathsf{G} M\rvert = \mathsf{F}\lvert\mathsf{G} M\rvert
+  \lvert M\rvert \ar[rr, "\eta_{\lvert M\rvert}"] \ar[drr, "\lvert\eta_{M}\rvert"'] && \mathsf{F} \mathsf{G}\lvert M\rvert \ar[d, "\mathsf{F}\kappa_M"] \\
+  && \lvert{\bf Mon}\mathsf{F} ({\bf Mon}\mathsf{G} (\mathsf{M}))\rvert = \mathsf{F} \lvert {\bf Mon}\mathsf{G} (\mathsf{M})\rvert
 \end{tikzcd}
 \]
 
@@ -1666,8 +1682,8 @@ Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
   such that the diagrams below commute for some $f : \mathsf{F}'A \to \overline{\mathsf{A}}$:
   \[
   \begin{tikzcd}
-    \mathsf{F}'(A \otimes A) \ar[rr, "\mathsf{m}_{A,A}"] \ar[d, "f \otimes f"'] && \mathsf{F}'A \ar[d, "f"]                                                         & \mathsf{F}' \mathds{1} \ar[r, "\mathsf{F}'e"] \ar[d, "\mathsf{n}_{\mathds{1}}"'] & \mathsf{F}' A \ar[d, "f"]\\
-    \mathsf{F}' A \otimes \mathsf{F}' A \ar[r, "f \otimes f"'] & \overline{\mathsf{A}} \otimes \overline{\mathsf{A}} \ar[r, "\overline{m}"']& \overline{\mathsf{A}} & \mathds{1} \ar[r, "e"'] & \overline{\mathsf{A}}
+    \mathsf{G}(A \otimes A) \ar[rr, "\mathsf{n}_{A,A}"] \ar[d, "f \otimes f"'] && \mathsf{G}A \ar[d, "f"]                                                        & \mathsf{G} \mathds{1} \ar[r, "\mathsf{G}e"] \ar[d, "\mathsf{n}_{\mathds{1}}"'] & \mathsf{G} A \ar[d, "f"]\\
+    \mathsf{G} A \otimes \mathsf{G} A \ar[r, "f \otimes f"'] & \overline{\mathsf{A}} \otimes \overline{\mathsf{A}} \ar[r, "\overline{m}"']& \overline{\mathsf{A}} & \mathds{1} \ar[r, "e"'] & \overline{\mathsf{A}}
   \end{tikzcd}
   \]
   Then a triple $(\overline{\mathsf{A}}, \overline{m}, \overline{e})$ is \emph{induced} from $\mathsf{A} = (A, m, e)$ by $f$.
@@ -1675,8 +1691,8 @@ Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
 \end{definition}
 
 \begin{lemma}
-  If a left adjoint $\mathsf{G}$ of the induced functor $\mathsf{F}$, then
-  $\mathsf{F} \mathsf{A}$ is an induced quotient of $\mathsf{A}$ induced by $\kappa_{\mathsf{A}}$
+  If a left adjoint ${\bf Mon}\mathsf{G}$ of the induced functor ${\bf Mon}\mathsf{F}$, then
+  ${\bf Mon}\mathsf{F} \mathsf{A}$ is an induced quotient of $\mathsf{A}$ induced by $\kappa_{\mathsf{A}}$
   for each $\mathcal{D}$-monoid $\mathsf{A} = (A, m, e)$.
 \end{lemma}
 
@@ -1684,16 +1700,15 @@ Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
   The key observation is that the following diagram commutes:
   \[
   \begin{tikzcd}
-    A \ar[rrr, "\eta_A"] &&& \mathsf{F} \mathsf{F}' A \ar[rrr, "\mathsf{F}\kappa_{\mathsf{A}}"] &&& \mathsf{F} \mathsf{F}' \mathsf{A} \\
+    A \ar[rrr, "\eta_A"] &&& \mathsf{F} \mathsf{G} A \ar[rrr, "\mathsf{F}\kappa_{\mathsf{A}}"] &&& \mathsf{F} |\mathsf{G} \mathsf{A}| \\
     \\
-    A \otimes A \ar[uu, "m"] \ar[dd, "\eta_A \otimes \eta_A"'] \ar[rrr, "\eta_{A \otimes A}"] &&& \mathsf{F} \mathsf{F}' (A \otimes A) \ar[uu, "\mathsf{F} \mathsf{F}' m"] \ar[dd, "\mathsf{F}(\mathsf{n}_{A,A})"] \\
+    A \otimes A \ar[uu, "m"] \ar[dd, "\eta_A \otimes \eta_A"'] \ar[rrr, "\eta_{A \otimes A}"] &&& \mathsf{F} \mathsf{G} (A \otimes A) \ar[uu, "\mathsf{F} \mathsf{F}' m"] \ar[dd, "\mathsf{F}(\mathsf{n}_{A,A})"] \\
     \\
-    \mathsf{F} \mathsf{F}' A \otimes \mathsf{F} \mathsf{F}' A \ar[ddrrrrrr, "\mathsf{F} \kappa_{\mathsf{A}} \otimes \mathsf{F} \kappa_{\mathsf{A}}"'] \ar[rrr, "\mathsf{m}_{\mathsf{F}' A , \mathsf{F}' A }"'] &&& \mathsf{F} (\mathsf{F}' A \otimes \mathsf{F}' A) \ar[rrr, "\mathsf{F}(\kappa_{\mathsf{A}} \otimes \kappa_{\mathsf{A}})"'] &&& \mathsf{F} (\mathsf{F}' \mathsf{A} \otimes \mathsf{F}' \mathsf{A}) \ar[uuuu, "\mathsf{F} m^{\bullet}"'] \\
+    \mathsf{F} \mathsf{G} A \otimes \mathsf{F} \mathsf{G} A \ar[ddrrrrrr, "\mathsf{F} \kappa_{\mathsf{A}} \otimes \mathsf{F} \kappa_{\mathsf{A}}"'] \ar[rrr, "\mathsf{m}_{\mathsf{G} A , \mathsf{G} A }"'] &&& \mathsf{F} (\mathsf{G} A \otimes \mathsf{G} A) \ar[rrr, "\mathsf{F}(\kappa_{\mathsf{A}} \otimes \kappa_{\mathsf{A}})"'] &&& \mathsf{F} (|\mathsf{G} \mathsf{A}| \otimes |\mathsf{G} \mathsf{A}|) \ar[uuuu, "\mathsf{F} m^{\bullet}"'] \\
     \\
-    &&&&&& \mathsf{F} \mathsf{F}' \mathsf{A} \otimes \mathsf{F} \mathsf{F}' \mathsf{A} \ar[uuuuuu, bend right = 50, "\widetilde{m}"] \ar[uu, "\mathsf{m}_{\mathsf{F}' \mathsf{A},\mathsf{F}' \mathsf{A}}"]
+    &&&&&& \mathsf{F}| \mathsf{G} \mathsf{A}| \otimes \mathsf{F} |\mathsf{G} \mathsf{A}| \ar[uuuuuu, bend right = 50, "\widetilde{m}"] \ar[uu, "\mathsf{m}_{|\mathsf{G} \mathsf{A}|,|\mathsf{G} \mathsf{A}|}"]
   \end{tikzcd}
   \]
-  where $\widetilde{m}$ is multiplication in $\mathsf{F} \mathsf{F}' \mathsf{A}$.
 \end{proof}
 
 Let $M, N$ be $R$-modules, the unique map $R^M \times R^N \to R^{M \times N}$ making the following diagram commute
@@ -1728,16 +1743,16 @@ iff the outer frame of the diagram below commutes:
 
 It is convenient to think of $(.)^{\circ}$ as the composite functor
 \[
-{\bf Mon} \mathcal{D} \xrightarrow{F} {\bf Mon} \mathcal{C} \xrightarrow{|.|} \mathcal{C}
+{\bf Mon} \mathcal{D} \xrightarrow{{\bf Mon}\mathsf{G}} {\bf Mon} \mathcal{C} \xrightarrow{|.|} \mathcal{C}
 \]
 
-\begin{definition}
+\begin{definition}~\label{basic:situation}
   We call the pair $((.)^{\circ}, \kappa)$ a \emph{basic situation} where 
   $(.)^{\circ} : {\bf Mon}\mathcal{D} \to \mathcal{C}$ and $\kappa : \mathsf{F}' \circ |.| \Rightarrow (.)^{\circ}$
   is an epimorphic natural transformation:
   \[
   \begin{tikzcd} 
-    & |[alias=D]| \mathcal{D} \ar[ddr, "{\mathsf{F}'}"] \\
+    & |[alias=D]| \mathcal{D} \ar[ddr, "{\mathsf{G}}"] \\
     \\
     {\bf Mon} \mathcal{D} \ar[uur, "|.|"] \ar[rr, "(.)^{\circ}"', ""{name=circ}] && \mathcal{C} 
     \arrow[Rightarrow, from=D, to=circ, shorten=2mm]
@@ -1745,10 +1760,10 @@ It is convenient to think of $(.)^{\circ}$ as the composite functor
   \]
 \end{definition}
 
-Any functor $\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ such that
+Any functor ${\bf Mon}\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ such that
 \[
 \begin{tikzcd}
-  {\bf Mon}\mathcal{D} \ar[ddr, "\mathsf{G}"'] \ar[rr, "(.)^{\circ}"] && \mathcal{C} \\
+  {\bf Mon}\mathcal{D} \ar[ddr, "{\bf Mon} \mathsf{G}"'] \ar[rr, "(.)^{\circ}"] && \mathcal{C} \\
   \\
   & {\bf Mon}\mathcal{C} \ar[uur, "|.|"']
 \end{tikzcd}
@@ -1776,49 +1791,50 @@ with $G : {\bf Mon}_{comm} \to {\bf Mon}$ that embeds the category of commutativ
 By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure only if $\mathsf{M}$ is commutative as a monoid.
 
 \begin{lemma}
-  Let $(()^{\circ}, \kappa)$, then for each $\mathcal{D}$-monoid $\mathsf{A} = (A, m, e) \in {\bf Mon}\mathcal{D}$
+  Let $((.)^{\circ}, \kappa)$, then for each $\mathcal{D}$-monoid $\mathsf{A} = (A, m, e) \in {\bf Mon}\mathcal{D}$
   there is a triple $\mathsf{A}^{\bullet} = (A^{\circ}, m^{\bullet}, e^{\bullet})$
   induced $\mathsf{A}$ from $\kappa_{\mathsf{A}}$ such that
   \begin{enumerate}
     \item The composite $\kappa_A \otimes \kappa_A \circ \lambda_{A, A}$ is epic
-    \item The composite $\kappa_A \otimes \kappa_A \otimes A \circ \lambda_{A, A, A}$ is epic
+    \item The composite $\kappa_A \otimes \kappa_A \otimes \kappa_A \circ \lambda_{A, A, A}$ is epic
   \end{enumerate}
   then
   \begin{enumerate}
     \item $\mathsf{A}^{\bullet}$ is a monoid and therefore a unique induced quotient of $\mathsf{A}$.
-    \item The assignment $\mathsf{A} \mapsto \mathsf{A}^{\bullet}$ defines a lift of $(()^{\circ}, \kappa)$.
+    \item The assignment $\mathsf{A} \mapsto \mathsf{A}^{\bullet}$ defines a lift of $((.)^{\circ}, \kappa)$ to $(.)^{\bullet}$.
   \end{enumerate}
 \end{lemma}
 
 \begin{definition}
   Let $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a normal lax (oplax) monoidal functor 
-  (i.e. $\mathsf{m}_{\mathds{1}}$ is iso). $C \in \mathcal{C}$ is $\mathsf{F}$-strong if 
+  (i.e. $\mathsf{m}_{\mathds{1}}$ ($\mathsf{n}_{\mathds{1}}$) is iso). $C \in \mathcal{C}$ is $\mathsf{F}$-strong if 
   $\mathsf{m}_{C,C}$ and $\mathsf{m}_{C \otimes C,C}$ are invertible. Let 
   $\mathcal{C}_{\mathsf{F}}$ denote the full subcategory of $\mathcal{C}$ spanned by $\mathsf{F}$-strong objects.
 \end{definition}
 
 \begin{prop}
-  $\mathsf{G} = (G, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ admitting a monoidal adjunction
-  $\mathsf{F} \dashv \mathsf{G}$ with the counit $\varepsilon$. Assume the oplax monoidal 
-  left adjoint $\mathsf{F} = (F, \mathsf{n})$ is normal. Then the following holds for every 
-  $\mathsf{P} = (P, p, u)$ such that $P$ is $F$-strong:
+  $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ admitting a monoidal adjunction
+  $\mathsf{G} \dashv \mathsf{F}$ with the counit $\varepsilon$. Assume the oplax monoidal 
+  left adjoint $(\mathsf{G}, \mathsf{n})$ is normal. Then the following holds for every 
+  $\mathsf{P} = (P, p, u) \in {\bf Mon}\mathcal{D}$ such that $P$ is $\mathsf{G}$-strong:
 
   \begin{enumerate}
-    \item The triple $\overline{\mathsf{P}} = (FP, \overline{p}, \overline{u})$ is a monoid in $\mathcal{C}$
+    \item The triple $\overline{\mathsf{P}} = (\mathsf{G} P, \overline{p}, \overline{u})$ is a monoid in $\mathcal{C}$
     where
     \begin{center}
-      $\overline{p} := \mathsf{F}P \otimes \mathsf{F}P \xrightarrow{\mathsf{n}_{P,P}^{-1}} \mathsf{F}(P \otimes P) \xrightarrow{\mathsf{F}p} \mathsf{F}P$,
+      $\overline{p} := \mathsf{G} P \otimes \mathsf{G} P \xrightarrow{\mathsf{n}_{P,P}^{-1}} \mathsf{G}(P \otimes P) \xrightarrow{\mathsf{G} p} \mathsf{G} P$,
 
-      $\overline{u} := \mathds{1} \xrightarrow{\mathsf{n}^{-1}_{\mathds{1}}} \mathsf{F}\mathds{1} \xrightarrow{\mathsf{F}u} \mathsf{F} P$.
+      $\overline{u} := \mathds{1} \xrightarrow{\mathsf{n}^{-1}_{\mathds{1}}} \mathsf{G} \mathds{1} \xrightarrow{\mathsf{G} u} \mathsf{G} P$.
     \end{center}
+    This defines a functor $\widehat{\mathsf{G}} : {\bf Mon}\mathcal{D}_{\mathsf{G}} \to {\bf Mon}\mathcal{C}$
     \item For every monoid $\mathsf{M} = (M, m, e)$ in $\mathcal{C}$,
     the adjunction isomorphism
     \[
-    \mathcal{C}(\mathsf{F}P, M) \cong \mathcal{D}(P, \mathsf{G}M)
+    \mathcal{C}(\mathsf{G}P, M) \cong \mathcal{D}(P, \mathsf{F}M)
     \]
     restricts to the isomorphism
     \[
-    {\bf Mon}\mathcal{C}(\widehat{\mathsf{F}}\mathsf{P}, \mathsf{M}) \cong {\bf Mon}\mathcal{D}(\mathsf{P}, \mathsf{G}\mathsf{M}).
+    {\bf Mon}\mathcal{C}(\widehat{\mathsf{G}}\mathsf{P}, \mathsf{M}) \cong {\bf Mon}\mathcal{D}(\mathsf{P}, \mathsf{F}\mathsf{M}).
     \]
   \end{enumerate}
 \end{prop}
@@ -1826,30 +1842,30 @@ By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure only
 \begin{proof}
   The first statement is not that difficult, so let us prove the second one.
 
-  First of all, let us show that for a $\mathsf{P} = (P, p, u)$ in ${\bf Mon}\mathcal{D}$ where $P$ is $\mathsf{F}$-strong
-  and a map $f : P \to \mathsf{G} M$ is a monoid morphism $f : \mathsf{P} \to \mathsf{G} \mathsf{M}$ 
-  iff a map $\overline{f} : \mathsf{F}P \to M$ is a monoid morphism $\overline{f} : \overline{\mathsf{P}} \to \mathsf{M}$
+  First of all, let us show that for a $\mathsf{P} = (P, p, u)$ in ${\bf Mon}\mathcal{D}$ where $P$ is $\mathsf{G}$-strong
+  and for any $\mathsf{M} = (M, m, e) \in {\bf Mon}\mathcal{C}$ a map $f : P \to \mathsf{F} M$ is a monoid morphism $f : \mathsf{P} \to {\bf Mon}\mathsf{F} \mathsf{M}$ 
+  iff a map $\overline{f} : \mathsf{G}P \to M$ is a monoid morphism $\overline{f} : \overline{\mathsf{P}} \to \mathsf{M}$
   where $\overline{f}$ is the composite:
   \[
-  \mathsf{F} P \xrightarrow{\mathsf{F}f} \mathsf{F} \mathsf{G} M \xrightarrow{\varepsilon_M} M
+  \mathsf{G} P \xrightarrow{\mathsf{G}f} \mathsf{G} \mathsf{F} M \xrightarrow{\varepsilon_M} M
   \]
   But the preservation of multiplication for both implications follows from the following implications:
   \[
   \begin{tikzcd}
-  P \otimes P \ar[dd, "p"'] \ar[rr, "f \otimes f"] && \mathsf{G}M \otimes \mathsf{G}M \ar[d, "\mathsf{m}_{M,M}"]\\
-  && \mathsf{G}(M \otimes M) \ar[d, "\mathsf{G}\mathsf{m}"] \\
-  P \ar[rr,"f"'] && \mathsf{G}M
+  P \otimes P \ar[dd, "p"'] \ar[rr, "f \otimes f"] && \mathsf{F}M \otimes \mathsf{F}M \ar[d, "\mathsf{m}_{M,M}"]\\
+  && \mathsf{F}(M \otimes M) \ar[d, "\mathsf{F}m"] \\
+  P \ar[rr,"f"'] && \mathsf{F}M
   \end{tikzcd}
   \]
   \[
   \begin{tikzcd}
-    \mathsf{F}P \otimes \mathsf{F}P \ar[dd, "\mathsf{n}^{-1}_{P,P}"'] \ar[rr, "\mathsf{F} f^{\otimes 2}"] && \mathsf{F}\mathsf{G} M \otimes \mathsf{F} \mathsf{G} M \ar[rr, "\varepsilon_M \otimes \varepsilon_M"] && M \otimes M \ar[dddddd, "m"] \\
+    \mathsf{G}P \otimes \mathsf{G}P \ar[dd, "\mathsf{n}^{-1}_{P,P}"'] \ar[rr, "\mathsf{G} f^{\otimes 2}"] && \mathsf{G}\mathsf{F} M \otimes \mathsf{G} \mathsf{F} M \ar[rr, "\varepsilon_M \otimes \varepsilon_M"] && M \otimes M \ar[dddddd, "m"] \\
     \\
-    \mathsf{F}(P \otimes P) \ar[dddd, "\mathsf{F}p"'] \ar[rr, "\mathsf{F}(f \otimes f)'"] && \mathsf{F}(\mathsf{G} M \otimes \mathsf{G} M) \ar[dd, "\mathsf{F}(\mathsf{m}_{\mathsf{G} M, \mathsf{G} M})"'] \ar[uu, "\mathsf{n}_{\mathsf{G} M, \mathsf{G} M}"] \\
+    \mathsf{G}(P \otimes P) \ar[dddd, "\mathsf{G}p"'] \ar[rr, "\mathsf{G}(f \otimes f)'"] && \mathsf{G}(\mathsf{F} M \otimes \mathsf{F} M) \ar[dd, "\mathsf{F}(\mathsf{m}_{\mathsf{G} M, \mathsf{G} M})"'] \ar[uu, "\mathsf{n}_{\mathsf{G} M, \mathsf{G} M}"] \\
     \\
-    && \mathsf{F}\mathsf{G} (M \otimes M) \ar[dd, "\mathsf{F} \mathsf{G} m"] \ar[uuuurr, "\varepsilon_{M \otimes M}"] \\
+    && \mathsf{G}\mathsf{F} (M \otimes M) \ar[dd, "\mathsf{G} \mathsf{F} m"] \ar[uuuurr, "\varepsilon_{M \otimes M}"'] \\
     \\
-    \mathsf{F}P \ar[rr, "\mathsf{F} f"'] && \mathsf{F}\mathsf{G}M \ar[rr, "\varepsilon_M"'] && M
+    \mathsf{G}P \ar[rr, "\mathsf{F} f"'] && \mathsf{G}\mathsf{F}M \ar[rr, "\varepsilon_M"'] && M
   \end{tikzcd}
   \]
 
@@ -1857,14 +1873,14 @@ By the Eckmann-Hilton argument, $\mathsf{M}^{\circ}$ has a monoid structure only
 \end{proof}
 
 Every adjunction $\mathcal{C} \xrightarrow{\mathsf{F}} \mathcal{D} \xrightarrow{\mathsf{G}} \mathsf{C}$
-with unit $\eta : 1_{\mathcal{D}} \Rightarrow \mathsf{G} \mathsf{F}$ and counit
+with unit $\eta : 1_{\mathcal{D}} \Rightarrow \mathsf{F} \mathsf{G}$ and counit
 $\varepsilon : \mathsf{G} \mathsf{F} \Rightarrow 1_{\mathcal{C}}$ induces, by restriction and corestriction,
 established the equivalence $\operatorname{Fix}(\eta) \simeq \operatorname{Fix}(\varepsilon)$
 between the corresponding full subcategories of fixed points.
 
 Let us discuss how fixed points of units and counits are arranged for monoidal adjunctions.
-Let $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor so it forms an adjunction
-$\mathsf{F} \dashv \mathsf{G}$ with oplax $\mathsf{F}$. As an example, let us consider 
+Let $\mathsf{F} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor so it forms an adjunction
+$\mathsf{G} \dashv \mathsf{F}$ with oplax $\mathsf{G}$. As an example, let us consider 
 the adjunction for the monoidal dualisation functor $(.)^* : {\bf Mod}^{op}_R \to {\bf Mod}_R$, restricting to
 the dual equivalence:
 \[
@@ -1884,36 +1900,36 @@ It is known for $R = k$ that this adjunction induces the equivalence
 but one can generalise it affirmatively for any commutative ring $R$.
 
 \begin{lemma}
-  If $A \in {\bf Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{G}}$, then $\mathsf{G}A \in \mathcal{D}_{\mathsf{F}}$.
-  Conversely, $B \in {\bf Fix}(\eta) \cap \mathcal{D}_{\mathsf{F}}$ if and only if 
+  If $A \in {\bf Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{F}}$, then $\mathsf{F}A \in \mathcal{D}_{\mathsf{F}}$.
+  Conversely, $B \in {\bf Fix}(\eta) \cap \mathcal{D}_{\mathsf{G}}$ if and only if 
   $A \otimes A \in \operatorname{Fix}(\varepsilon)$.
 \end{lemma}
 
 \begin{prop}~\label{prop:dual}
-  Let $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor with a normal oplax left adjoint $\mathsf{F}$.
-  Assume the induced functor $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ 
-  also have a left adjoint $\mathsf{F} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$. 
+  Let $\mathsf{F} : \mathcal{C} \to \mathcal{D}$ be a monoidal functor with a normal oplax left adjoint $\mathsf{G}$.
+  Assume the induced functor ${\bf Mon} \mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ 
+  also have a left adjoint ${\bf Mon} \mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$. 
   Take any strictly full subcategory 
-  $\mathcal{C}' \in \operatorname{Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{G}}$ such that
+  $\mathcal{C}' \in \operatorname{Fix}(\varepsilon) \cap \mathcal{C}_{\mathsf{F}}$ such that
   if $A \in \mathcal{C}'$, then $A \otimes A \in  \mathcal{C}'$. 
-  Let $\mathcal{D}'$ be the strictly full subcategory of $\mathcal{D}$ spanned $\mathsf{G}A$
+  Let $\mathcal{D}'$ be the strictly full subcategory of $\mathcal{D}$ spanned $\mathsf{F}A$
   for $A \in \mathcal{C}'$. Then the following is satisfied:
   \begin{enumerate}
-    \item the functors $\mathsf{G} : \mathcal{C} \to \mathcal{D}$ and 
-    $\mathsf{F} : \mathcal{D} \to \mathcal{C}$ can be restricted
+    \item the functors $\mathsf{F} : \mathcal{C} \to \mathcal{D}$ and 
+    $\mathsf{G} : \mathcal{D} \to \mathcal{C}$ can be restricted
     to
     \[
-    \mathcal{C}' \xrightarrow{\mathsf{G}'} \mathcal{D}  \xrightarrow{\mathsf{F}'} \mathcal{C}
+    \mathcal{C}' \xrightarrow{\mathsf{F}'} \mathcal{D}  \xrightarrow{\mathsf{G}'} \mathcal{C}
     \]
     providing equivalence $\mathcal{C}' \simeq \mathcal{D}'$.
-    \item The functors $\mathsf{G} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
-    and $\widehat{\mathsf{F}} : {\bf Mon}\mathcal{D}_{\mathsf{F}} \to {\bf Mon}\mathcal{C}$ can be restricted 
+    \item The functors ${\bf Mon}\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
+    and $\widehat{\mathsf{G}} : {\bf Mon}\mathcal{D}_{\mathsf{F}} \to {\bf Mon}\mathcal{C}$ can be restricted 
     to 
     \[
-    {\bf Mon}\mathcal{C}' \xrightarrow{\mathsf{G}'} {\bf Mon}\mathcal{D}' \xrightarrow{\widehat{\mathsf{F}}'} {\bf Mon}\mathcal{C}'
+    {\bf Mon}\mathcal{C}' \xrightarrow{{\bf Mon}\mathsf{F}'} {\bf Mon}\mathcal{D}' \xrightarrow{\widehat{\mathsf{F}}'} {\bf Mon}\mathcal{C}'
     \]
     establishing the equivalence ${\bf Mon}\mathcal{C}' \simeq {\bf Mon}\mathcal{D}'$.
-    \item $\widehat{\mathsf{F}}'$ is the restriction of $\mathsf{F} : {\bf Mon} \mathcal{D} \to {\bf Mon} \mathcal{C}$.
+    \item $\widehat{\mathsf{G}}'$ is the restriction of ${\bf Mon}\mathsf{G} : {\bf Mon} \mathcal{D} \to {\bf Mon} \mathcal{C}$.
   \end{enumerate}
 \end{prop}
 
@@ -1972,18 +1988,18 @@ but one can generalise it affirmatively for any commutative ring $R$.
 \end{proof}
 
 Recall that if $\mathcal{C}$ is a symmetric monoidal category, so is ${\bf Mon}\mathcal{C}$.
-Let $\mathsf{F} = (F, \mathsf{m})$ be a symmetric monoidal functor, then we have a symmetric lax monoidal
+Let $(\mathsf{F}, \mathsf{m})$ be a symmetric monoidal functor, then we have a symmetric lax monoidal
 transformation $\mathsf{F}_1 \Rightarrow \mathsf{F}_2$ where
 \begin{center}
-  $\mathsf{F}_1 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{\mathsf{F} \times \mathsf{F}} {\bf Mod}\mathcal{D} \times {\bf Mod}\mathcal{D} \xrightarrow{\otimes} {\bf Mod}\mathcal{D}$
+  $\mathsf{F}_1 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{{\bf Mon}\mathsf{F} \times {\bf Mon}\mathsf{F}} {\bf Mod}\mathcal{D} \times {\bf Mod}\mathcal{D} \xrightarrow{\otimes} {\bf Mod}\mathcal{D}$
 
-  $\mathsf{F}_2 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{\otimes} {\bf Mod}\mathcal{C} \xrightarrow{\mathsf{F}} {\bf Mod}\mathcal{D}$
+  $\mathsf{F}_2 = {\bf Mod}\mathcal{C} \times {\bf Mod}\mathcal{C} \xrightarrow{\otimes} {\bf Mod}\mathcal{C} \xrightarrow{{\bf Mon}\mathsf{F}} {\bf Mod}\mathcal{D}$
 \end{center}
 \begin{prop} Let $\mathcal{C}$ and $\mathcal{D}$ be symmetric monoidal categories,
   \begin{enumerate}
-  \item $\mathsf{F} = (F, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a symmetric monoidal functor, then for each 
+  \item $(\mathsf{F}, \mathsf{m}) : \mathcal{C} \to \mathcal{D}$ be a symmetric monoidal functor, then for each 
   $\mathsf{M}, \mathsf{N} \in {\bf Mon}\mathcal{C}$ and the morphisms
-  $\mathsf{m}_{M,N} : \mathsf{F}\mathsf{M} \otimes \mathsf{F}\mathsf{N} \to \mathsf{F}(\mathsf{M} \otimes \mathsf{N})$
+  $\mathsf{m}_{M,N} : {\bf Mon}\mathsf{F}(\mathsf{M}) \otimes {\bf Mon}\mathsf{F}(\mathsf{N}) \to {\bf Mon}\mathsf{F}(\mathsf{M} \otimes \mathsf{N})$
   and the morphism $\mathsf{m}_{\mathds{1}} : \mathds{1} \to \mathsf{F} \mathds{1}$ are monoid morphisms.
   Therefore $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$ is a symmetric lax monoidal functor.
   \item The dual monoid $D : ({\bf Comon}\mathcal{C})^{op} \to {\bf Mon}\mathcal{C}$ is a symmetric monoidal functor.
@@ -2000,12 +2016,12 @@ Let $\mathcal{C}$ be a symmetric monoidal category, then the category of bialgeb
 \begin{prop}~\label{bimon:adjunction}
   Assume we are given a situation like in~(\ref{monoid:adjuction}), then the oplax left adjoint 
   $\mathsf{G}$ of the induced functor $\mathsf{F}$ mapping bimonoids to bimomoids.
-  That is, $\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ induces
-  $\mathsf{G} : {\bf Bimon}\mathcal{D} \to {\bf Bimon}\mathcal{C}$ making the following square commute:
+  That is, ${\bf Mon}\mathsf{G} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$ induces
+  ${\bf Bimon} \mathsf{G} : {\bf Bimon}\mathcal{D} \to {\bf Bimon}\mathcal{C}$ making the following square commute:
   \[
   \begin{tikzcd}
-    {\bf Bimon}\mathcal{D} \ar[rr, "\mathsf{G}"] \ar[d, "|.|"'] && {\bf Bimon}\mathcal{C}  \ar[d, "|.|"] \\
-    {\bf Mon}\mathcal{D}  \ar[rr, "\mathsf{G}"'] && {\bf Mon}\mathcal{C}
+    {\bf Bimon}\mathcal{D} \ar[rr, "{\bf Bimon} \mathsf{G}"] \ar[d, "|.|"'] && {\bf Bimon}\mathcal{C}  \ar[d, "|.|"] \\
+    {\bf Mon}\mathcal{D}  \ar[rr, "{\bf Mon}\mathsf{G}"'] && {\bf Mon}\mathcal{C}
   \end{tikzcd}
   \]
 \end{prop}
@@ -2064,7 +2080,8 @@ Also we have:
 \subsection{Constructing a left adjoint}
 
 \begin{theorem}
-  Given a basic situation $((.)^{\circ}, \kappa)$, assume the functor $\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
+  Given a basic situation $((.)^{\circ}, \kappa)$ as in Definition~\ref{basic:situation}, 
+  assume the functor ${\bf Mon}\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
   has a left adjoint $\mathsf{G}$ such that:
   \begin{enumerate}
     \item $(.)^{\circ}$ is liftable to the functor $(.)^{\bullet} : {\bf Mon}\mathcal{D} \to {\bf Mon}\mathcal{C}$.
@@ -2076,20 +2093,20 @@ Also we have:
 \end{theorem}
 
 \begin{lemma}
-  For every monoid $\mathsf{C} = (C, m, e)$ from ${\bf Mon}\mathcal{D}$, the counit 
+  For every monoid $\mathsf{C} = (C, m, e)$ from ${\bf Mon}\mathcal{C}$, the counit 
   $\varepsilon_{\mathcal{C}} : \mathsf{G} \mathsf{F} \mathsf{C} \to \mathsf{C}$ factors as
   \[
-  \mathsf{G} \mathsf{F} C \xrightarrow{\kappa_{\mathsf{F} \mathsf{C}}} (\mathsf{F} \mathsf{C})^{\circ} \xrightarrow{\epsilon_{\mathsf{C}}} C
+  \mathsf{G} \mathsf{F} C \xrightarrow{\kappa_{\mathsf{F} \mathsf{C}}} ({\bf Mon}\mathsf{F} (\mathsf{C}))^{\circ} \xrightarrow{\epsilon_{\mathsf{C}}} C
   \]
-  with a monoid morphism $\epsilon_{\mathsf{C}} : (\mathsf{F} \mathsf{C})^{\bullet} \to \mathsf{C}$.
+  with a monoid morphism $\epsilon_{\mathsf{C}} : ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \to \mathsf{C}$.
 \end{lemma}
 \begin{proof}
   One has:
   \[
   \begin{tikzcd}
-    \mathsf{F}' (\mathsf{F} C \otimes \mathsf{F} C) \ar[dd, "\mathsf{n}_{\mathsf{F} C, \mathsf{F} C}"'] \ar[rr, "\mathsf{F}'(\mathsf{m}_{C,C})"] && \mathsf{F}' \mathsf{F} (C \otimes C) \ar[rr, "\mathsf{F}' \mathsf{F}(m_C)"] && \mathsf{F}' \mathsf{F} C \ar[dd, "\kappa_{\mathsf{F} \mathsf{C}}"] \\
+    \mathsf{G} (\mathsf{F} C \otimes \mathsf{F} C) \ar[dd, "\mathsf{n}_{\mathsf{F} C, \mathsf{F} C}"'] \ar[rr, "\mathsf{G}(\mathsf{m}_{C,C})"] && \mathsf{G} \mathsf{F} (C \otimes C) \ar[rr, "\mathsf{F}' \mathsf{F}(m_C)"] && \mathsf{G} \mathsf{F} C \ar[dd, "\kappa_{\mathsf{F} \mathsf{C}}"] \\
     \\
-    \mathsf{F}' \mathsf{F} C \otimes \mathsf{F}' \mathsf{F} C \ar[rr, "\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}"'] && (\mathsf{F} \mathsf{C})^{\circ} \otimes (\mathsf{F} \mathsf{C})^{\circ} \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\circ}}"'] && (\mathsf{F} \mathsf{C})^{\circ}
+    \mathsf{G} \mathsf{F} C \otimes \mathsf{G} \mathsf{F} C \ar[rr, "\kappa^{\otimes 2}_{{\bf Mon}\mathsf{F} (\mathsf{C})}"'] && ({\bf Mon}\mathsf{F} (\mathsf{C}))^{\circ} \otimes ({\bf Mon}\mathsf{F} (\mathsf{C}))^{\circ} \ar[rr, "m_{({\bf Mon} \mathsf{F} \mathsf{C})^{\circ}}"'] && ({\bf Mon}\mathsf{F} \mathsf{C})^{\circ}
   \end{tikzcd}
   \]
 
@@ -2098,7 +2115,7 @@ there exists a unique morphism $\varepsilon_{\mathsf{C}} : (\mathsf{F}\mathsf{C}
 $\rho_C = \varepsilon_{\mathsf{C}} \circ \kappa_{\mathsf{F}\mathsf{C}}$ and also
 \[
 \begin{tikzcd}
-  \mathsf{F}' \mathsf{F} C \otimes \mathsf{F}' \mathsf{F} C \ar[dd, "\varepsilon_C"'] \ar[rr, "\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \otimes (\mathsf{F} \mathsf{C})^{\bullet} \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\circ}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
+  \mathsf{G} \mathsf{F} C \otimes \mathsf{G} \mathsf{F} C \ar[dd, "\varepsilon_C"'] \ar[rr, "\kappa_{{\bf Mon}\mathsf{F}(\mathsf{C})}^{\otimes 2}"] && ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \otimes ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \ar[rr, "m_{{\bf Mon}\mathsf{F}(\mathsf{C})^{\circ}}"] && ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
   \\
   C \otimes C \ar[rrrr, "m"'] &&&& C
 \end{tikzcd}
@@ -2106,7 +2123,7 @@ $\rho_C = \varepsilon_{\mathsf{C}} \circ \kappa_{\mathsf{F}\mathsf{C}}$ and also
 $\kappa_{\mathsf{F} \mathsf{C}} \otimes \kappa_{\mathsf{F} \mathsf{C}}$ is epimorphism by Condition 2, so we also have:
 \[
 \begin{tikzcd}
-  (\mathsf{F} \mathsf{C})^{\bullet} \otimes (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}} \otimes \varepsilon_{\mathsf{C}}"'] \ar[rr, "m_{(\mathsf{F} \mathsf{C})^{\bullet}}"] && (\mathsf{F} \mathsf{C})^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
+  ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \otimes ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}} \otimes \varepsilon_{\mathsf{C}}"'] \ar[rr, "m_{({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet}}"] && ({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet} \ar[dd, "\varepsilon_{\mathsf{C}}"] \\
   \\
   C \otimes C \ar[rr, "m"'] && C
 \end{tikzcd}
@@ -2115,12 +2132,47 @@ and thus $\varepsilon_{\mathsf{C}}$ preserves multiplication.
 The fact that $\varepsilon_{\mathsf{C}}$ preserves units following from the following diagram:
 \[
 \begin{tikzcd}
-  \mathsf{F}' \mathsf{F} \mathds{1} \ar[dd, bend right, "\varepsilon_{\mathds{1}}"] \ar[rr, "\mathsf{F}' \mathsf{F} e"] && \mathsf{F}' \mathsf{F} C \ar[d, "\kappa_{\mathsf{F} \mathsf{C}}"'] \ar[dd, bend left, "\varepsilon_C"] \\
-  \mathsf{F}' \mathds{1} \ar[d, "\mathsf{n}_{\mathds{1}}"] \ar[u, "\mathsf{F}' \mathsf{m}_{\mathds{1}}"'] && \mathsf{G} \mathsf{F} \mathsf{C} \ar[d, "\varepsilon_{\mathsf{C}}"'] \\
+  \mathsf{G} \mathsf{F} \mathds{1} \ar[dd, bend right = 40, "\varepsilon_{\mathds{1}}"'] \ar[rr, "\mathsf{F}' \mathsf{F} e"] && \mathsf{F}' \mathsf{F} C \ar[d, "\kappa_{\mathsf{F} \mathsf{C}}"'] \ar[dd, bend left = 40, "\varepsilon_C"] \\
+  \mathsf{G} \mathds{1} \ar[d, "\mathsf{n}_{\mathds{1}}"] \ar[u, "\mathsf{F}' \mathsf{m}_{\mathds{1}}"'] && \mathsf{G} \mathsf{F} \mathsf{C} \ar[d, "\varepsilon_{\mathsf{C}}"'] \\
   \mathds{1} \ar[rr, "e"'] \ar[urr, "e^{\bullet}"] && C
 \end{tikzcd}
 \]
 \end{proof}
+
+\begin{lemma}
+  For every $\mathsf{A} \in {\bf Mon}\mathcal{D}$, the $\mathcal{D}$-morphism 
+  \[
+  \eta_{\mathsf{A}} = A \xrightarrow{\eta_A} F G A \xrightarrow{F \kappa_{\mathsf{A}}} F \mathsf{A}^{\circ}
+  \]
+  is a monoid morphism $\mathsf{A} \to {\bf Mon}\mathsf{G} \mathsf{A}^{\bullet}$.
+\end{lemma}
+
+\begin{lemma}
+  The families $\{ \eta_{\mathsf{A}} : \eta_{\mathsf{A}} \to {\bf Mod}\mathsf{F}(\mathsf{A}^{\bullet}) \: | \: \mathsf{A} \in {\bf Mon}\mathcal{D} \}$
+  and $\{ \varepsilon_{\mathsf{C}} : ({\bf Mod}\mathsf{F}(\mathsf{C}))^{\bullet} \to \mathsf{C} \: | \: \mathsf{C} \in {\bf Mon}\mathcal{C }\}$
+  are natural transformations satifying the triangle equalities. Therefore $(.)^{\bullet}$ is left adjoint to ${\bf Mod}\mathsf{F}$.
+\end{lemma}
+
+\begin{proof}
+  The naturality easily holds for both $\eta$ and $\varepsilon$.
+  Let $\mathsf{C} \in {\bf Mon}\mathcal{C}$ and $\mathsf{A} \in {\bf Mon}\mathcal{D}$, it suffices to show that the following is satisfied:
+  \[
+  \begin{tikzcd}
+    {\bf Mon}\mathsf{F}(\mathsf{C}) \ar[drr, equal] \ar[rr, "\eta_{{\bf Mon}\mathsf{F}(\mathsf{C})}"] && {\bf Mon}\mathsf{F}(({\bf Mon}\mathsf{F}(\mathsf{C}))^{\bullet}) \ar[d, "{\bf Mon}\mathsf{F}(\varepsilon_{\mathsf{C}})"]\\
+    && {\bf Mon}\mathsf{F} \mathsf{{C}}
+  \end{tikzcd}
+  \]
+  \[
+  \begin{tikzcd}
+    \mathsf{A}^{\circ} \ar[drr, equal] \ar[rr, "(\eta_{\mathsf{A}})^{\circ}"] && ({\bf Mon}\mathsf{F}(\mathsf{A}^{\bullet}))^{\circ} \ar[d, "\varepsilon_{\mathsf{A}^{\bullet}}"] \\
+    && \mathsf{A}^{\circ}
+  \end{tikzcd}
+  \]
+
+  TODO: complete it.
+\end{proof}
+
+\subsection{Dual comonoid functors}
 
 \section{On Dialogue Categories and their internal language}
 \begin{definition}
@@ -2397,7 +2449,7 @@ gives rise a relative comonad $(T, \varepsilon, ()^*)$ such that
 \vspace{\baselineskip}
 
 We elaborate on the concept of Lamarche-Seely dialogue categories coined in \cite{mellies2026story}.
-Let $\mathcal{D}$ be a symmetric dialogue category with finite sums equipped with a relative comonad
+Let $\mathcal{D}$ be a (symmetric) dialogue category with finite sums equipped with a relative comonad
 $A \mapsto \dot{\neg} A$ over the negation functor $A \mapsto \neg A$. We construct a category $\mathcal{M}$
 whose objects are objects of $\mathcal{D}$ and
 \[
@@ -2423,7 +2475,7 @@ whenever there is a natural isomorphism called Lamarche-Seely:
 \mathsf{m}_{A,B} : \dot{\neg} A \otimes \dot{\neg} B \cong \dot{\neg} (A \oplus B)
 \]
 such that the following square commutes for any $A, B, A',B' \in \mathcal{D}$
-and for each $f : \dot{\neg} A \to \neg A'$ and $g : \dot{\neg} B \to \neg B$:
+and for each $f : \dot{\neg} A \to \neg A'$ and $g : \dot{\neg} B \to \neg B'$:
 \[
 \begin{tikzcd}
   \dot{\neg} A \otimes \dot{\neg} B \ar[rr, "\mathsf{m}_{A,B}"] \ar[d, "f^* \otimes g^*"'] && \dot{\neg} (A \oplus B) \ar[d, "(f \oplus g)^*"] \\
@@ -2431,14 +2483,32 @@ and for each $f : \dot{\neg} A \to \neg A'$ and $g : \dot{\neg} B \to \neg B$:
 \end{tikzcd}
 \]
 
-Several examples of Lamarche-Seely categories:
-\begin{itemize}
-  \item ...
-  \item ...
-  \item ...
-\end{itemize}
+One of the simple cases of the exponential negation can be constructed as follows.
+Take ${\bf Vect}_k$ as a dialogue category with the scalar field as $k$.
+Let $V \in {\bf Vect}_k$, then $\neg V := V \multimap k$, and let $\bang V$ denote the cofree cocommutative coalgbera
+generated by $V$, then put
+\[
+\dot{\neg} V := \bang (\neg V)
+\]
+Then the dereliction map $\dot{\neg} V \to \neg V$ is just a linear map $d_{V^*} : \bang {V^*} \to V^*$
+coming directly from the definition of a cofree cocommutative coalgebra.
+To interpret the promotion rule, take a morphism $f : \dot{\neg} V_1 \to V^*_2$, we need $\dot{\neg} V_1 \to \dot{\neg} V_2$.
+The source of $f : \bang (V_1^*) \to V^*_2$ is the cofree cocommutative coalgebra generated by $V^*_1$,
+so the promotion rule is given by universality. Let $f^* : V^*_1 \to V^*_2$ be the unique linear map making
+the following triangle commute:
+\[
+\begin{tikzcd}
+  \bang (V_1^*) \ar[dr, "d_{V_1^*}"'] \ar[rr, "f"] && V^*_2 \\
+  & V_1^* \ar[ur, "f^*"']
+\end{tikzcd}
+\]
+
+The contraction and the weakening combinators are directly inherited from the structure of a cofree cocommutative coalgebra.
 
 \subsection{Exponential Negation via Sweedler Duals}
+
+
+\subsection{Tensorial Logic as the language of Lamarche-Seely categories}
 
 \section{Current Questions}
 \begin{itemize}
