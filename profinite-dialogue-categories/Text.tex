@@ -1715,7 +1715,7 @@ Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
   Let $\mathsf{A} = (A, m, e)$ be a $\mathcal{D}$-monoid and let 
   $\overline{\mathsf{A}} \otimes \overline{\mathsf{A}} \xrightarrow{\overline{m}} \overline{\mathsf{A}}$ and 
   $\mathds{1} \xrightarrow{\overline{e}} \overline{\mathsf{A}}$ be $\mathcal{C}$-morphisms
-  such that the diagrams below commute for some $f : \mathsf{F}'A \to \overline{\mathsf{A}}$:
+  such that the diagrams below commute for some $f : \mathsf{G}A \to \overline{\mathsf{A}}$:
   \[
   \begin{tikzcd}
     \mathsf{G}(A \otimes A) \ar[rr, "\mathsf{n}_{A,A}"] \ar[d, "f \otimes f"'] && \mathsf{G}A \ar[d, "f"]                                                        & \mathsf{G} \mathds{1} \ar[r, "\mathsf{G}e"] \ar[d, "\mathsf{n}_{\mathds{1}}"'] & \mathsf{G} A \ar[d, "f"]\\
@@ -1738,7 +1738,7 @@ Generally, $\kappa_A$ is not monic in ${\bf Mod}_R$.
   \begin{tikzcd}
     A \ar[rrr, "\eta_A"] &&& \mathsf{F} \mathsf{G} A \ar[rrr, "\mathsf{F}\kappa_{\mathsf{A}}"] &&& \mathsf{F} |\mathsf{G} \mathsf{A}| \\
     \\
-    A \otimes A \ar[uu, "m"] \ar[dd, "\eta_A \otimes \eta_A"'] \ar[rrr, "\eta_{A \otimes A}"] &&& \mathsf{F} \mathsf{G} (A \otimes A) \ar[uu, "\mathsf{F} \mathsf{F}' m"] \ar[dd, "\mathsf{F}(\mathsf{n}_{A,A})"] \\
+    A \otimes A \ar[uu, "m"] \ar[dd, "\eta_A \otimes \eta_A"'] \ar[rrr, "\eta_{A \otimes A}"] &&& \mathsf{F} \mathsf{G} (A \otimes A) \ar[uu, "\mathsf{F} \mathsf{G} m"] \ar[dd, "\mathsf{F}(\mathsf{n}_{A,A})"] \\
     \\
     \mathsf{F} \mathsf{G} A \otimes \mathsf{F} \mathsf{G} A \ar[ddrrrrrr, "\mathsf{F} \kappa_{\mathsf{A}} \otimes \mathsf{F} \kappa_{\mathsf{A}}"'] \ar[rrr, "\mathsf{m}_{\mathsf{G} A , \mathsf{G} A }"'] &&& \mathsf{F} (\mathsf{G} A \otimes \mathsf{G} A) \ar[rrr, "\mathsf{F}(\kappa_{\mathsf{A}} \otimes \kappa_{\mathsf{A}})"'] &&& \mathsf{F} (|\mathsf{G} \mathsf{A}| \otimes |\mathsf{G} \mathsf{A}|) \ar[uuuu, "\mathsf{F} m^{\bullet}"'] \\
     \\
@@ -1784,7 +1784,7 @@ It is convenient to think of $(.)^{\circ}$ as the composite functor
 
 \begin{definition}~\label{basic:situation}
   We call the pair $((.)^{\circ}, \kappa)$ a \emph{basic situation} where 
-  $(.)^{\circ} : {\bf Mon}\mathcal{D} \to \mathcal{C}$ and $\kappa : \mathsf{F}' \circ |.| \Rightarrow (.)^{\circ}$
+  $(.)^{\circ} : {\bf Mon}\mathcal{D} \to \mathcal{C}$ and $\kappa : \mathsf{G} \circ |.| \Rightarrow (.)^{\circ}$
   is an epimorphic natural transformation:
   \[
   \begin{tikzcd} 
@@ -1808,7 +1808,7 @@ is called a lift of $((.)^{\circ}, \kappa)$ provided that $\mathsf{G} \mathsf{A}
 $\mathsf{A}$ by $\kappa_{\mathsf{A}}$ for each $\mathsf{A} \in{\bf Mon}\mathcal{D}$. In this case, 
 $((.)^{\circ}, \kappa)$ is liftable to $\mathsf{G}$.
 
-If $\mathsf{F}'$ is the left adjoint of the self-dualisation functor $D$ of a symmetric monoidal category
+If $\mathsf{G}$ is the left adjoint of the self-dualisation functor $D$ of a symmetric monoidal category
 $\mathcal{D}$, then $(.)^{\circ}$ is called a \emph{Sweedler functor}.
 
 As an example, consider $G : {\bf Mon} \to {\bf Set}$ be the forgetful functor, this is
@@ -1955,14 +1955,14 @@ but one can generalise it affirmatively for any commutative ring $R$.
     $\mathsf{G} : \mathcal{D} \to \mathcal{C}$ can be restricted
     to
     \[
-    \mathcal{C}' \xrightarrow{\mathsf{F}'} \mathcal{D}  \xrightarrow{\mathsf{G}'} \mathcal{C}
+    \mathcal{C}' \xrightarrow{\mathsf{G}} \mathcal{D}  \xrightarrow{\mathsf{G}'} \mathcal{C}
     \]
     providing equivalence $\mathcal{C}' \simeq \mathcal{D}'$.
     \item The functors ${\bf Mon}\mathsf{F} : {\bf Mon}\mathcal{C} \to {\bf Mon}\mathcal{D}$
     and $\widehat{\mathsf{G}} : {\bf Mon}\mathcal{D}_{\mathsf{F}} \to {\bf Mon}\mathcal{C}$ can be restricted 
     to 
     \[
-    {\bf Mon}\mathcal{C}' \xrightarrow{{\bf Mon}\mathsf{F}'} {\bf Mon}\mathcal{D}' \xrightarrow{\widehat{\mathsf{F}}'} {\bf Mon}\mathcal{C}'
+    {\bf Mon}\mathcal{C}' \xrightarrow{{\bf Mon}\mathsf{G}} {\bf Mon}\mathcal{D}' \xrightarrow{\widehat{\mathsf{F}}'} {\bf Mon}\mathcal{C}'
     \]
     establishing the equivalence ${\bf Mon}\mathcal{C}' \simeq {\bf Mon}\mathcal{D}'$.
     \item $\widehat{\mathsf{G}}'$ is the restriction of ${\bf Mon}\mathsf{G} : {\bf Mon} \mathcal{D} \to {\bf Mon} \mathcal{C}$.
@@ -2140,7 +2140,7 @@ Also we have:
   One has:
   \[
   \begin{tikzcd}
-    \mathsf{G} (\mathsf{F} C \otimes \mathsf{F} C) \ar[dd, "\mathsf{n}_{\mathsf{F} C, \mathsf{F} C}"'] \ar[rr, "\mathsf{G}(\mathsf{m}_{C,C})"] && \mathsf{G} \mathsf{F} (C \otimes C) \ar[rr, "\mathsf{F}' \mathsf{F}(m_C)"] && \mathsf{G} \mathsf{F} C \ar[dd, "\kappa_{\mathsf{F} \mathsf{C}}"] \\
+    \mathsf{G} (\mathsf{F} C \otimes \mathsf{F} C) \ar[dd, "\mathsf{n}_{\mathsf{F} C, \mathsf{F} C}"'] \ar[rr, "\mathsf{G}(\mathsf{m}_{C,C})"] && \mathsf{G} \mathsf{F} (C \otimes C) \ar[rr, "\mathsf{G} \mathsf{F}(m_C)"] && \mathsf{G} \mathsf{F} C \ar[dd, "\kappa_{\mathsf{F} \mathsf{C}}"] \\
     \\
     \mathsf{G} \mathsf{F} C \otimes \mathsf{G} \mathsf{F} C \ar[rr, "\kappa^{\otimes 2}_{{\bf Mon}\mathsf{F} (\mathsf{C})}"'] && ({\bf Mon}\mathsf{F} (\mathsf{C}))^{\circ} \otimes ({\bf Mon}\mathsf{F} (\mathsf{C}))^{\circ} \ar[rr, "m_{({\bf Mon} \mathsf{F} \mathsf{C})^{\circ}}"'] && ({\bf Mon}\mathsf{F} \mathsf{C})^{\circ}
   \end{tikzcd}
@@ -2168,8 +2168,8 @@ and thus $\varepsilon_{\mathsf{C}}$ preserves multiplication.
 The fact that $\varepsilon_{\mathsf{C}}$ preserves units following from the following diagram:
 \[
 \begin{tikzcd}
-  \mathsf{G} \mathsf{F} \mathds{1} \ar[dd, bend right = 40, "\varepsilon_{\mathds{1}}"'] \ar[rr, "\mathsf{F}' \mathsf{F} e"] && \mathsf{F}' \mathsf{F} C \ar[d, "\kappa_{\mathsf{F} \mathsf{C}}"'] \ar[dd, bend left = 40, "\varepsilon_C"] \\
-  \mathsf{G} \mathds{1} \ar[d, "\mathsf{n}_{\mathds{1}}"] \ar[u, "\mathsf{F}' \mathsf{m}_{\mathds{1}}"'] && \mathsf{G} \mathsf{F} \mathsf{C} \ar[d, "\varepsilon_{\mathsf{C}}"'] \\
+  \mathsf{G} \mathsf{F} \mathds{1} \ar[dd, bend right = 40, "\varepsilon_{\mathds{1}}"'] \ar[rr, "\mathsf{G} \mathsf{F} e"] && \mathsf{G} \mathsf{F} C \ar[d, "\kappa_{\mathsf{F} \mathsf{C}}"'] \ar[dd, bend left = 40, "\varepsilon_C"] \\
+  \mathsf{G} \mathds{1} \ar[d, "\mathsf{n}_{\mathds{1}}"] \ar[u, "\mathsf{G} \mathsf{m}_{\mathds{1}}"'] && \mathsf{G} \mathsf{F} \mathsf{C} \ar[d, "\varepsilon_{\mathsf{C}}"'] \\
   \mathds{1} \ar[rr, "e"'] \ar[urr, "e^{\bullet}"] && C
 \end{tikzcd}
 \]
