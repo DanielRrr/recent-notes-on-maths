@@ -92,6 +92,7 @@
 
 \newcommand{\circvee}{\mathbin{\text{\ooalign{\hfil$\vee$\hfil\cr\kern0.1ex$\bigcirc$}}}}
 \newcommand{\circwedge}{\mathbin{\text{\ooalign{\hfil$\wedge$\hfil\cr\kern0.1ex$\bigcirc$}}}}
+\newcommand{\riota}{\mathord{\rotatebox[origin=c]{180}{$\iota$}}}
 
 \title{$h$-adic topology and profinite linear lambda terms}
 \author{Daniel Rogozin}
@@ -2828,8 +2829,8 @@ so the symmetric algebra of $M$, being a commutative algebra, is viewed here as 
   ${\bf V}(M)(S) \cong \{ (f, p) \: | \: f \in {\bf Ring}(R,S), p \in {\bf Mod}_R(M, {\bf res}_f S) \}$
 \end{prop}
 
-Let $\iota : R \to {\bf Sym}_R M$ be the inclusion of the zero degree part. 
-By~\ref{ring:hom:bij}, we have a morphism of ${\bf Ring}$-spaces that we call \emph{the structure map of $V(M)$}:
+Let $i_R : R \to {\bf Sym}_R M$ be the inclusion of the zero degree part. 
+By applying (~\ref{ring:hom:bij}) to $i_R$, we have a morphism of ${\bf Ring}$-spaces that we call \emph{the structure map of $V(M)$}:
 \[
 \pi_M : {\bf y}_{{\bf Sym}_R M} \to {\bf y}_R
 \]
@@ -2837,7 +2838,7 @@ By~\ref{ring:hom:bij}, we have a morphism of ${\bf Ring}$-spaces that we call \e
 The following fact is a reformulation of \cite[Chapter II, Theorem 3.3]{hartshorne2013algebraic}, but
 we formulate it in terms of functor of points rather than affine schemes. This is also a geometric counterpart of 
 the isomorphism ${\bf Sym}_R M \otimes {\bf Sym}_R N \cong {\bf Sym}_R (M \oplus N)$ from earlier examples. 
-\begin{lemma}
+\begin{lemma}~\label{v:iso}
   There is a natural isomorphism:
   \[
   {\bf V}(M \oplus N) \cong {\bf V}(M) \times_{{\bf y}R} {\bf V}(N).
@@ -2988,21 +2989,115 @@ Geometrically, the multiplication $m_I$, by~(\ref{ring:hom:bij}) corresponds to 
 \]
 So the copying operations pushforwards distribution along the diagonal. Whereas, the deletion pushes distributions to the base point.
 
-As earlier, the dereliction is a linear map $\operatorname{der} : ({\bf Sym}_k E)^{\circ} \to E^*$ sending
+As earlier, the dereliction is a linear map $\operatorname{der}_E : ({\bf Sym}_k E)^{\circ} \to E^*$ sending
 $f \in  ({\bf Sym}_k E)^{\circ}$ to its restriction to $E$, i.e. $f|_E$.
 
-But $E^*$ can be considered points of ${\bf V}(E) = {\bf y}_{{\bf Sym}_R E}$. Recall we have the structure map
+
+Recall that $E^*$ can be considered points of ${\bf V}(E) = {\bf y}_{{\bf Sym}_R E}$. Recall we have the structure map
 $\pi_E : {\bf V}(E) \to {\bf y}_k$. A section of the structure map is $f : {\bf y}_k \to {\bf V}(E)$ 
-such that $\pi_E \circ f = {\bf id}_{{\bf y}_k}$. But by~(\ref{ring:hom:bij}) we have:
-\begin{itemize}
-  \item 1-to-1 correspondence $({\bf Sym}_k E)^*$ and presheaf morphisms ${\bf y}_k \to {\bf V}(E)$.
-  \item $\pi_E \circ f = {\bf id}_{{\bf y}_k}$ means that $f$ restricts to ${\bf id}_k$ on $k$, so 
-  $f$ is a $k$-algebra map.
-  \item By the universal property of ${\bf Sym}_k$, maps from $({\bf Sym}_k E)^*$ correspond to linear maps from
-  $E^*$.
-\end{itemize}
+such that $\pi_E \circ f = {\bf id}_{{\bf y}_k}$. But by~(\ref{ring:hom:bij}) we have
+1-to-1 correspondence $({\bf Sym}_k E)^*$ and presheaf morphisms ${\bf y}_k \to {\bf V}(E)$.
+Also $\pi_E \circ f = {\bf id}_{{\bf y}_k}$ means that $f$ restricts to ${\bf id}_k$ on $k$, so 
+$f$ is a $k$-algebra map. By the universal property of ${\bf Sym}_k$, maps from $({\bf Sym}_k E)^*$ correspond to linear maps from
+$E^*$.
 Thus sections of ${\bf V}(E)$ over ${\bf y}_k$ correspond to elements of $E^*$. 
 Therefore, a point $a \in E^*$ correponds to the $k$-linear map from $({\bf Sym}_k E)^*$ extending from $a$.
+
+Therefore we have:
+\begin{prop}
+  Let $E$ be a $k$-vector space, $(({\bf Sym}_k E)^{\circ}, \operatorname{der}_E)$ is the cofree cocommutative coalgebra
+  on $E^*$. Hence
+  \[
+  \dot{\neg} E = {\bf CoFree}(E^*) \cong ({\bf Sym}_k E)^{\circ}
+  \]
+  by an isomorphism compatible with $\operatorname{der}_E$.
+\end{prop}
+
+\begin{proof}
+  Let $C$ be any cocommutative $k$-coalgebra, then we have the following chain of isomorphisms:
+  \[
+  {\bf CoAlg}_k(C, ({\bf Sym}_k E)^{\circ}) \cong {\bf Alg}_k({\bf Sym}_k E, C^*) \cong {\bf Vect}_k(E, C^*) \cong {\bf Vect}(C, E^*)
+  \]
+  where the first isomorphism is the Sweedler adjunction, the second one follows from the universal property of ${\bf Sym}_k$ as it restricts
+  an algebra morphism ${\bf Sym}_k E \to C^*$ to the $k$-linear map $E \to C^*$, 
+  and the last one just swaps arguments.
+  So the composite isomophism sends $h : C \to ({\bf Sym}_k E)^{\circ}$ to $\operatorname{der}_E \circ h$.
+\end{proof}
+
+Let $f : ({\bf Sym}_k E_1)^{\circ} \to {E_2}^*$ be a linear map for $k$-vector spaces $E_1$ and $E_2$.
+Let $I$ be a cofinite ideal in $\mathsf{A} := {\bf Sym}_k E_1$. Restricting $f$ to distributions supported on 
+${\bf y}_{\mathsf{A}_I}$ gives rise to a map 
+\[
+f_I : g \mapsto f (g \circ \pi_{\mathsf{A}_I}) : {\bf Vect}(\mathsf{A}_I, k) \to {E_2}^*
+\]
+
+Take any $w \in E_2$, the map $g \mapsto f_I (g)(w) : {\bf Vect}(\mathsf{A}_I, k)^*$ is a $k$-linear 
+functional on ${\bf Vect}(\mathsf{A}_I, k)$. But $\mathsf{A}_I$ is finite-dimensional, so 
+every linear functional ${\bf Vect}(\mathsf{A}_I, k)$ is evaluation at a unique element of $\mathsf{A}_I$ because 
+of the canonical isomorphism:
+\[
+a \mapsto (f \mapsto f(a)) : \mathsf{A}_I \cong {\bf Vect}(\mathsf{A}_I, k)^*
+\]
+Let us put:
+\[
+g_I(w) := \riota a \in \mathsf{A}_I \:\: \forall h \in \mathsf{A}^*_I \: h(a) = f(h \circ \pi_{\mathsf{A}_I})(w) : E_2 \to \mathsf{A}_I
+\]
+and $g_I$ is linear.
+
+Further, by the universal property of ${\bf Sym}_k$, $g_I : E_2 \to \mathsf{A}_I$
+extends to $G_I : {\bf Sym}_k E_2 \to \mathsf{A}_I$, so, by applying (~\ref{ring:hom:bij}), $G_I$ corresponds 
+to the morphism of ${\bf Ring}$-spaces $\lambda f. f \circ G_I : {\bf y}_{\mathsf{A}_I} \to {\bf V}(E_2)$, i.e. a map 
+from the finite subscheme into ${\bf V}(E_2)$.
+
+Now let us construct $f^* : ({\bf Sym}_k E_1)^{\circ} \to ({\bf Sym}_k E_2)^{\circ}$. 
+Let $\phi \in ({\bf Sym}_k E_1)^{\circ}$ be a distribution on ${\bf V}(E)$ supported by some finite ideal $I$,
+that is $\phi(I) = 0$. Then there is a $k$-linear functional $h_{\phi} \in \mathsf{A}^*_I$ such that:
+\[
+\begin{tikzcd}
+{\bf Sym}_k E_1 \ar[rr, "\phi"] \ar[dr, "\pi_{\mathsf{A}_I}"'] && k\\
+& {\bf Sym}_k E_1/I \ar[ur, "h"']
+\end{tikzcd}
+\]
+Let us put:
+\[
+f^*(\phi) := h_{\phi} \circ G_I : ({\bf Sym}_k E_1)^{\circ} \to ({\bf Sym}_k E_2)^{\circ}
+\]
+First of all $f^*(\phi) \in ({\bf Sym}_k E_2)^{\circ}$ indeed since it vanishes on $\operatorname{ker}(G_I)$,
+which is cofinite in $\mathsf{A}_I$ since it is already finite-dimensional. The definition also does not depend 
+on the choice of $I$ and it is compatible with the inclusion of ideals as well as with the inclusion
+of finite subschemes. This is also compatible with the dereliction map:
+\[
+\operatorname{der}_{E_2}(f^*(\phi))(w) = h_{\phi}(g_I(w)) = f(\phi)(w)
+\]
+
+The rest is to give the geometric interpretation of the Lamarche-Seely isomorphism.
+The goal is the isomorphism:
+\[
+\mathsf{m}_{E_1, E_2} : ({\bf Sym}_k E_1)^{\circ} \otimes ({\bf Sym}_k E_2)^{\circ} \cong ({\bf Sym}_k (E_1 \oplus E_2))^{\circ}
+\]
+Recall that by Lemma~\ref{v:iso} we have:
+\[
+{\bf V}(E_1 \oplus E_2) \cong {\bf V}(E_1) \oplus_{{\bf y}_k} {\bf V}(E_2)
+\]
+Take cofinite ideals $I_1 \trianglelefteq {\bf Sym}_k E_1$ and $I_2 \trianglelefteq {\bf Sym}_k E_2$.
+Let $\mathsf{A}_{I_1}$ and $\mathsf{B}_{I_2}$ denote quotients ${\bf Sym}_k E_1/I_1$ and ${\bf Sym}_k E_2/I_2$
+respectively. Then we have:
+\[
+{\bf V}(\mathsf{A}_{I_1}) \oplus_{{\bf y}_k} {\bf V}(\mathsf{B}_{I_2}) \cong {\bf V}(\mathsf{A}_{I_1} \oplus \mathsf{B}_{I_2}) \subseteq {\bf V}(E_1 \oplus E_2) 
+\]
+is a finite subscheme since $\mathsf{A}_{I_1} \otimes \mathsf{B}_{I_2}$ is finite dimensional. It is vanished by the cofinite ideal 
+\[
+K := I_1 \otimes {\bf Sym}_k E_2 + {\bf Sym}_k E_1 \otimes I_2
+\]
+As far as $\mathsf{A}_{I_1} \otimes \mathsf{B}_{I_2}$ is finite dimensional, we have:
+\[
+f_1 \otimes f_2 \mapsto (a \otimes b \mapsto f_1(a)f_2(b)) : \mathsf{A}_{I_1}^* \otimes \mathsf{B}_{I_2}^* \cong (\mathsf{A}_{I_1} \otimes \mathsf{B}_{I_2})^*
+\]
+Then for $\phi \in ({\bf Sym}_k E_1)^{\circ}$ and $\phi \in ({\bf Sym}_k E_2)^{\circ}$ we define
+\[
+\mathsf{m}_{E_1, E_2}(\phi \otimes \psi) = (h_{\phi} \otimes h_{\psi}) \circ \pi_{K}
+\]
+where $\pi_{K} : \mathsf{A}_{I_1} \otimes \mathsf{B}_{I_2} \to (\mathsf{A}_{I_1} \otimes \mathsf{B}_{I_2})/K$ is the quotient map.
 
 \subsection{Tensorial Logic as the language of Lamarche-Seely categories}
 
